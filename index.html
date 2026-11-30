@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <style>
 :root{
   --moss:#3f4f1c;--moss2:#556b2f;--moss3:#6f8a3a;--ye:#f4c430;--ye2:#ffe082;--ye3:#fff6cf;
@@ -211,25 +212,65 @@ header::before{content:'';position:absolute;inset:0;background:var(--star);opaci
   .door b{font-size:1.5rem;min-width:2.1ch}
 }
 @media(max-width:400px){nav button{font-size:.64rem}}
-/* ================= Papan tulis digital ================= */
-.wb{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.wb-tools{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 12px;background:var(--hl);border-bottom:1px solid var(--bd);align-items:center}
+
+/* ================= Papan tulis digital Multi-Halaman (Ala OneNote) ================= */
+.wb{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px #3f4f1c18}
+.wb-tools{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 12px;background:var(--hl);border-bottom:1px solid var(--bd);align-items:center}
 .wb-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.wb-tools button,.wb-tools select{min-height:38px;width:auto;padding:6px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-weight:600;font-size:.88rem;cursor:pointer}
-.wb-tools select{padding-right:32px}
+.wb-tools button,.wb-tools select{min-height:36px;width:auto;padding:5px 11px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-weight:600;font-size:.86rem;cursor:pointer}
+.wb-tools select{padding-right:30px}
 .wb-tools button:hover{border-color:var(--moss3)}
 .wb-tools button.on{background:var(--moss2);border-color:var(--moss2);color:#fff}
-.wb-sws{display:flex;gap:6px;align-items:center}
-.sw{width:28px;height:28px;border-radius:50%;border:2px solid #0003;cursor:pointer;display:inline-block;box-sizing:border-box}
+.wb-tools button.pdf-btn{background:var(--ye3);border-color:var(--ye);color:var(--moss);font-weight:700}
+.wb-tools button.pdf-btn:hover{background:var(--ye)}
+.wb-tools button.reset-btn{border-color:#e5b4b0;color:var(--no)}
+.wb-tools button.reset-btn:hover{background:#b3261e14}
+.wb-sws{display:flex;gap:5px;align-items:center}
+.sw{width:25px;height:25px;border-radius:50%;border:2px solid #0003;cursor:pointer;display:inline-block;box-sizing:border-box}
 .sw.on{outline:3px solid var(--ye);outline-offset:1px}
-#wb-col{width:34px;height:34px;min-height:0;padding:0;border:0;background:none;cursor:pointer}
-.wb-size{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--mu)}
-.wb-size input{width:96px;min-height:0;padding:0;accent-color:var(--moss2)}
-.wb-stage{position:relative;display:flex;justify-content:center;align-items:flex-start;background:#e8eed2;line-height:0}
+#wb-col{width:30px;height:30px;min-height:0;padding:0;border:0;background:none;cursor:pointer}
+.wb-size{display:flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--mu)}
+.wb-size input{width:82px;min-height:0;padding:0;accent-color:var(--moss2)}
+
+/* Layout Notebook OneNote: Sidebar Halaman + Kanvas */
+.wb-body{display:flex;flex:1;min-height:0;background:#e8eed2}
+.wb-pages{width:225px;flex:none;background:var(--card);border-right:1px solid var(--bd);display:flex;flex-direction:column;max-height:660px}
+.wb-pages-hd{padding:10px 12px;background:var(--moss);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:2px solid var(--ye)}
+.wb-pages-hd span{font-size:.86rem;font-weight:700;letter-spacing:.2px}
+.wb-pages-hd button{background:var(--ye);color:var(--moss);border:0;border-radius:8px;padding:4px 10px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.wb-pages-hd button:hover{filter:brightness(1.05)}
+.wb-page-list{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.wb-pg-item{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);cursor:pointer;transition:.15s;text-align:left}
+.wb-pg-item:hover{border-color:var(--moss3);background:var(--hl)}
+.wb-pg-item.on{background:var(--ye3);border-color:var(--ye);border-left:5px solid var(--moss2);font-weight:700}
+.wb-pg-num{font-size:.75rem;font-weight:800;background:var(--moss2);color:#fff;border-radius:6px;padding:2px 6px;flex:none}
+.wb-pg-item.on .wb-pg-num{background:var(--moss);color:var(--ye)}
+.wb-pg-title{flex:1;min-width:0;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx)}
+.wb-pg-act{display:flex;gap:2px;opacity:.65}
+.wb-pg-item:hover .wb-pg-act,.wb-pg-item.on .wb-pg-act{opacity:1}
+.wb-pg-act button{background:none;border:0;padding:2px 4px;font-size:.78rem;cursor:pointer;border-radius:5px;color:var(--mu)}
+.wb-pg-act button:hover{background:#0001;color:var(--tx)}
+.wb-pg-act button.del:hover{color:var(--no)}
+.wb-pages-ft{padding:8px;border-top:1px solid var(--bd);background:var(--hl);display:flex;gap:6px}
+.wb-pages-ft button{flex:1;padding:6px 8px;border:1px solid var(--bd);background:var(--card);border-radius:8px;font-size:.78rem;font-weight:700;color:var(--pr2);cursor:pointer}
+.wb-pages-ft button:hover{border-color:var(--moss3);background:var(--ye3)}
+
+.wb-stage{position:relative;flex:1;min-width:0;display:flex;justify-content:center;align-items:flex-start;background:#e8eed2;line-height:0}
 #wb-cv{display:block;cursor:crosshair;touch-action:none;max-width:100%}
 .wb-text{position:absolute;z-index:3;min-width:140px;background:#fff9;border:2px dashed var(--ye);border-radius:6px;padding:0 6px;font-family:var(--font);font-weight:700;line-height:1.3;outline:none}
 .wb:fullscreen{background:var(--bg)}
-.wb:fullscreen .wb-stage{flex:1;min-height:0}
+.wb:fullscreen .wb-body{flex:1;min-height:0}
+.wb:fullscreen .wb-pages{max-height:none}
+.wb:fullscreen .wb-stage{flex:1;min-height:0;align-items:center}
+
+/* Modal Reset Papan */
+.wb-modal{position:fixed;inset:0;z-index:200;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px}
+.wb-modal[hidden]{display:none}
+.wb-modal-box{background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--ye);border-radius:16px;max-width:430px;width:100%;padding:20px 22px;box-shadow:0 16px 40px #0006}
+.wb-modal-box h3{margin:0 0 8px;font-size:1.15rem}
+.wb-modal-box p{margin:0 0 16px;font-size:.92rem;color:var(--mu)}
+.wb-modal-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+
 /* coretan di atas slide */
 #sl-cv{position:absolute;left:0;top:0;right:0;bottom:58px;width:100%;height:calc(100% - 58px);z-index:5;pointer-events:none}
 #sl-cv.on{pointer-events:auto;cursor:crosshair}
@@ -241,6 +282,13 @@ header::before{content:'';position:absolute;inset:0;background:var(--star);opaci
 .sl-ctl button.act{background:var(--ye);color:var(--moss);font-weight:800}
 #stage:fullscreen #sl-ink button{width:48px;height:48px;font-size:1.3rem}
 @media(max-width:900px){nav{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:820px){
+  .wb-body{flex-direction:column}
+  .wb-pages{width:100%;max-height:none;border-right:0;border-bottom:1px solid var(--bd)}
+  .wb-page-list{flex-direction:row;overflow-x:auto;padding:6px 8px}
+  .wb-pg-item{flex:none;min-width:145px;max-width:190px;padding:6px 8px}
+  .wb-pages-ft{display:none}
+}
 @media(max-width:700px){.wb-tools{flex-direction:column;align-items:stretch;gap:6px;padding:8px}.wb-grp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wb-grp>*{flex:none}.wb-tools button,.wb-tools select{white-space:nowrap;min-height:36px;padding:5px 10px}#sl-ink{left:6px;top:6px;gap:4px;padding:4px 6px}#sl-ink button{width:34px;height:34px}}
 .fld.off{opacity:.45}
 .bar-note{grid-column:1/-1;margin:0;padding:8px 12px;background:var(--ye3);border-left:4px solid var(--ye);border-radius:8px;font-size:.88rem;line-height:1.5}
@@ -394,9 +442,9 @@ footer b{color:var(--ye2)}
   <div id="t-result" hidden></div>
 </section>
 
-<!-- ========== PAPAN TULIS ========== -->
+<!-- ========== PAPAN TULIS (MULTI-HALAMAN ALA ONENOTE) ========== -->
 <section id="v-papan" class="view" hidden>
-  <div class="pg-title"><h2>🖍️ Papan Tulis Digital</h2><p>Tulis, gambar, dan jelaskan langsung di layar. Mendukung sentuhan, stylus, dan mouse.</p></div>
+  <div class="pg-title"><h2>🖍️ Papan Tulis Digital</h2><p>Kelola beberapa halaman catatan seperti OneNote, lalu unduh seluruh halaman dalam format PDF sebelum di-reset.</p></div>
   <div class="wb" id="wb">
     <div class="wb-tools">
       <div class="wb-grp" id="wb-tools">
@@ -406,15 +454,47 @@ footer b{color:var(--ye2)}
       <div class="wb-grp">
         <span class="wb-sws"><i class="sw on" data-c="#1f2937" style="background:#1f2937"></i><i class="sw" data-c="#ffffff" style="background:#fff"></i><i class="sw" data-c="#556b2f" style="background:#556b2f"></i><i class="sw" data-c="#f4c430" style="background:#f4c430"></i><i class="sw" data-c="#e11d48" style="background:#e11d48"></i><i class="sw" data-c="#2563eb" style="background:#2563eb"></i><input type="color" id="wb-col" value="#1f2937" title="Warna lain"></span>
         <label class="wb-size">Tebal <input type="range" id="wb-size" min="1" max="24" value="4"></label>
-        <select id="wb-bg" title="Latar papan"><option value="white">Papan putih</option><option value="board">Papan hijau</option><option value="grid">Kotak-kotak</option><option value="lines">Garis buku</option></select>
+        <select id="wb-bg" title="Latar halaman"><option value="white">Papan putih</option><option value="board">Papan hijau</option><option value="grid">Kotak-kotak</option><option value="lines">Garis buku</option></select>
       </div>
       <div class="wb-grp">
-        <button id="wb-undo" title="Urungkan (Ctrl+Z)">↶</button><button id="wb-redo" title="Ulangi (Ctrl+Y)">↷</button><button id="wb-clear">🗑️ Bersihkan</button><button id="wb-save">💾 Simpan</button><button id="wb-fs">⛶ Layar penuh</button>
+        <button id="wb-undo" title="Urungkan (Ctrl+Z)">↶</button>
+        <button id="wb-redo" title="Ulangi (Ctrl+Y)">↷</button>
+        <button id="wb-clear" title="Hapus coretan halaman ini">🧹 Bersihkan Hal.</button>
+        <button id="wb-pdf" class="pdf-btn" title="Unduh semua halaman menjadi PDF">📄 Unduh PDF</button>
+        <button id="wb-save" title="Simpan halaman aktif sebagai PNG">🖼️ PNG</button>
+        <button id="wb-reset" class="reset-btn" title="Reset semua halaman papan">🔄 Reset Papan</button>
+        <button id="wb-fs" title="Layar penuh">⛶</button>
       </div>
     </div>
-    <div class="wb-stage" id="wb-stage"><canvas id="wb-cv"></canvas></div>
+    <div class="wb-body">
+      <aside class="wb-pages" aria-label="Daftar Halaman Papan Tulis">
+        <div class="wb-pages-hd">
+          <span>📑 Halaman (<b id="wb-pg-cnt">1</b>)</span>
+          <button id="wb-add-pg" title="Tambah halaman baru">+ Halaman</button>
+        </div>
+        <div class="wb-page-list" id="wb-page-list"></div>
+        <div class="wb-pages-ft">
+          <button id="wb-prev-pg" title="Halaman sebelumnya">◀ Hal. Prev</button>
+          <button id="wb-next-pg" title="Halaman berikutnya">Hal. Next ▶</button>
+        </div>
+      </aside>
+      <div class="wb-stage" id="wb-stage"><canvas id="wb-cv"></canvas></div>
+    </div>
   </div>
 </section>
+
+<!-- Modal Konfirmasi Reset Papan -->
+<div class="wb-modal" id="wb-reset-modal" hidden>
+  <div class="wb-modal-box">
+    <h3>🔄 Reset Seluruh Papan Tulis?</h3>
+    <p>Tindakan ini akan menghapus <b>semua halaman</b> beserta coretan di dalamnya dan mengembalikannya ke 1 halaman kosong. Apakah Anda ingin mengunduh PDF terlebih dahulu?</p>
+    <div class="wb-modal-acts">
+      <button class="btn alt" id="wb-modal-cancel">Batal</button>
+      <button class="btn" id="wb-modal-pdf-reset">📄 Unduh PDF lalu Reset</button>
+      <button class="btn" style="background:#b3261e" id="wb-modal-only-reset">Reset Tanpa Unduh</button>
+    </div>
+  </div>
+</div>
 
 <!-- ========== ABSENSI ========== -->
 <section id="v-absensi" class="view" hidden>
@@ -521,9 +601,9 @@ const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 
 /* ================= Navigasi & selector ================= */
 function show(v){
-  if(v==='papan'&&typeof WBM!=='undefined'&&WBM)requestAnimationFrame(fitMain);
   $$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
   $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='papan'&&typeof WBM!=='undefined'&&WBM)requestAnimationFrame(fitMain);
   const activeSec=$('#v-'+v);
   if(activeSec)mj(activeSec);
 }
@@ -734,7 +814,7 @@ const MATERI={
   t:`<h3>Interpretasi Data / Grafik</h3><div class="formula">Persentase perubahan $= \\dfrac{\\text{Nilai Akhir} - \\text{Nilai Awal}}{\\text{Nilai Awal}} \\times 100\\%$.<br>Rata-rata (mean) $= \\bar{x} = \\dfrac{\\sum_{i=1}^{n} x_i}{n}$.</div><p><b>Strategi:</b> perhatikan judul, label sumbu, dan satuan pada grafik atau tabel sebelum menghitung selisih, persentase, maupun rata-rata.</p>`,
   c:[
     ['Perhatikan diagram batang berikut. Berapa persen kenaikan penjualan dari Januari ke Maret?','Dari grafik: $\\text{Januari} = 80$ dan $\\text{Maret} = 100$. Persentase kenaikan $= \\dfrac{100 - 80}{80} \\times 100\\% = \\dfrac{20}{80} \\times 100\\% = 25\\%$.','bar | Penjualan per Bulan | Jan=80; Feb=85; Mar=100 | unit'],
-    ['Tabel menunjukkan nilai ulangan $4$ siswa. Berapa nilai rata-rata ($\bar{x}$)?','$\bar{x} = \\dfrac{70 + 80 + 90 + 80}{4} = \\dfrac{320}{4} = 80$.','tabel | Nilai Ulangan | Siswa,A,B,C,D; Nilai,70,80,90,80']
+    ['Tabel menunjukkan nilai ulangan $4$ siswa. Berapa nilai rata-rata ($\\bar{x}$)?','$\\bar{x} = \\dfrac{70 + 80 + 90 + 80}{4} = \\dfrac{320}{4} = 80$.','tabel | Nilai Ulangan | Siswa,A,B,C,D; Nilai,70,80,90,80']
   ]
 },
 'Geometri Terapan':{
@@ -762,7 +842,7 @@ function loadMateri(){
   $('#g-box').hidden=true;mj([$('#m-teori'),$('#m-contoh')]);
 }
 
-/* ---- Generator soal acak (semua ekspresi matematika dalam format LaTeX) ---- */
+/* ---- Generator soal acak ---- */
 function mkPG(soal,benar,salah,pemb,topik){
   const all=shuf([benar,...salah.slice(0,4)]);
   return{Tipe:'PG',Topik:topik,Soal:soal,Opsi:all,Kunci:'ABCDE'[all.indexOf(benar)],Pembahasan:pemb};
@@ -1106,7 +1186,7 @@ async function abSave(){
     $('#a-rekap').innerHTML=`<div class="stat" style="margin-top:12px">${Object.entries(r).map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join('')}</div>`;toast('Absensi tersimpan');}catch(e){err(e);}
 }
 
-/* ================= Papan tulis digital ================= */
+/* ================= Papan tulis digital Multi-Halaman (Ala OneNote) ================= */
 class WB{
   constructor(cv,o={}){
     this.cv=cv;this.ctx=cv.getContext('2d');this.o=o;this.strokes=[];this.redoS=[];this.cur=null;
@@ -1144,8 +1224,8 @@ class WB{
     const end=ok=>{if(done)return;done=true;const v=inp.value.trim();inp.remove();if(ok&&v)this.commit({t:'text',x:p.x,y:p.y,txt:v,c:this.color,f:f});};
     inp.onkeydown=e=>{if(e.key==='Enter')end(true);if(e.key==='Escape')end(false);};inp.onblur=()=>end(true);
   }
-  drawBg(ctx){
-    const W=ctx.canvas.width,H=ctx.canvas.height,k=W/1000,b=this.bg;if(b==='none')return;
+  drawBg(ctx,bgOverride){
+    const W=ctx.canvas.width,H=ctx.canvas.height,k=W/1000,b=bgOverride||this.bg;if(b==='none')return;
     ctx.save();ctx.fillStyle=b==='board'?'#24381f':'#ffffff';ctx.fillRect(0,0,W,H);
     ctx.lineWidth=Math.max(1,k);ctx.strokeStyle=b==='board'?'#ffffff12':'#d9e2bd';
     if(b==='grid'){for(let x=0;x<W;x+=40*k){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=40*k){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}}
@@ -1177,26 +1257,142 @@ class WB{
   undo(){if(!this.strokes.length)return;this.redoS.push(this.strokes.pop());this.rebuild();this.o.onchange&&this.o.onchange();}
   redo(){if(!this.redoS.length)return;this.strokes.push(this.redoS.pop());this.rebuild();this.o.onchange&&this.o.onchange();}
   clear(){if(this.strokes.length&&this.strokes[this.strokes.length-1].t!=='clear')this.commit({t:'clear'});}
-  load(a){this.strokes=a.slice();this.redoS=[];this.rebuild();}
+  load(a,redoArr){this.strokes=(a||[]).slice();this.redoS=(redoArr||[]).slice();this.rebuild();}
+  renderPageDataURL(strokes,bg,w=1600,h=900){
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    const x=c.getContext('2d');
+    this.drawBg(x,bg||'white');
+    const l=document.createElement('canvas');l.width=w;l.height=h;
+    const lx=l.getContext('2d');
+    (strokes||[]).forEach(s=>this.drawStroke(lx,s));
+    x.drawImage(l,0,0);
+    return c.toDataURL('image/jpeg',0.92);
+  }
   png(){const t=document.createElement('canvas');t.width=this.cv.width;t.height=this.cv.height;const x=t.getContext('2d');if(this.bg==='none'){x.fillStyle='#fff';x.fillRect(0,0,t.width,t.height);}this.drawBg(x);x.drawImage(this.layer,0,0);return t.toDataURL('image/png');}
 }
+
 let WBM,SLWB,INK={},inkIdx=null;
+let WB_PAGES=[{id:1,title:'Halaman 1',strokes:[],redoS:[],bg:'white'}],wbCurIdx=0,wbSeq=1;
+
+function wbSyncCurrent(){
+  if(!WBM||!WB_PAGES[wbCurIdx])return;
+  WB_PAGES[wbCurIdx].strokes=WBM.strokes.slice();
+  WB_PAGES[wbCurIdx].redoS=WBM.redoS.slice();
+  WB_PAGES[wbCurIdx].bg=WBM.bg;
+}
+function wbRenderPageList(){
+  const list=$('#wb-page-list'),cnt=$('#wb-pg-cnt');
+  if(!list)return;
+  cnt.textContent=WB_PAGES.length;
+  list.innerHTML=WB_PAGES.map((pg,idx)=>`
+    <div class="wb-pg-item ${idx===wbCurIdx?'on':''}" onclick="wbSelectPage(${idx})">
+      <span class="wb-pg-num">${idx+1}</span>
+      <span class="wb-pg-title" title="${esc(pg.title)}">${esc(pg.title)}</span>
+      <span class="wb-pg-act" onclick="event.stopPropagation()">
+        <button onclick="wbRenamePage(${idx})" title="Ubah judul halaman">✏️</button>
+        ${WB_PAGES.length>1?`<button class="del" onclick="wbDeletePage(${idx})" title="Hapus halaman">🗑️</button>`:''}
+      </span>
+    </div>`).join('');
+  const prevBtn=$('#wb-prev-pg'),nextBtn=$('#wb-next-pg');
+  if(prevBtn)prevBtn.disabled=wbCurIdx<=0;
+  if(nextBtn)nextBtn.disabled=wbCurIdx>=WB_PAGES.length-1;
+}
+function wbSelectPage(idx){
+  if(idx<0||idx>=WB_PAGES.length||idx===wbCurIdx)return;
+  wbSyncCurrent();
+  wbCurIdx=idx;
+  const pg=WB_PAGES[wbCurIdx];
+  WBM.bg=pg.bg||'white';
+  $('#wb-bg').value=WBM.bg;
+  WBM.load(pg.strokes,pg.redoS);
+  wbRenderPageList();
+}
+function wbAddPage(){
+  wbSyncCurrent();
+  wbSeq++;
+  const curBg=WB_PAGES[wbCurIdx]?WB_PAGES[wbCurIdx].bg:'white';
+  WB_PAGES.push({id:wbSeq,title:'Halaman '+wbSeq,strokes:[],redoS:[],bg:curBg});
+  wbCurIdx=WB_PAGES.length-1;
+  WBM.bg=curBg;
+  $('#wb-bg').value=curBg;
+  WBM.load([],[]);
+  wbRenderPageList();
+  toast('Halaman baru ditambahkan ('+WB_PAGES[wbCurIdx].title+')');
+}
+function wbRenamePage(idx){
+  const pg=WB_PAGES[idx];if(!pg)return;
+  const baru=prompt('Judul halaman:',pg.title);
+  if(baru!==null&&baru.trim()!==''){pg.title=baru.trim();wbRenderPageList();}
+}
+function wbDeletePage(idx){
+  if(WB_PAGES.length<=1)return toast('Minimal harus ada 1 halaman');
+  if(!confirm('Hapus "'+WB_PAGES[idx].title+'"?'))return;
+  wbSyncCurrent();
+  WB_PAGES.splice(idx,1);
+  if(wbCurIdx>=WB_PAGES.length)wbCurIdx=WB_PAGES.length-1;
+  const pg=WB_PAGES[wbCurIdx];
+  WBM.bg=pg.bg||'white';
+  $('#wb-bg').value=WBM.bg;
+  WBM.load(pg.strokes,pg.redoS);
+  wbRenderPageList();
+  toast('Halaman dihapus');
+}
+function wbDownloadPDF(){
+  wbSyncCurrent();
+  if(!window.jspdf||!window.jspdf.jsPDF){
+    return toast('Library PDF sedang dimuat, silakan coba beberapa detik lagi.',true);
+  }
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'landscape',unit:'px',format:[1600,900]});
+  WB_PAGES.forEach((pg,i)=>{
+    if(i>0)doc.addPage([1600,900],'landscape');
+    const imgData=WBM.renderPageDataURL(pg.strokes,pg.bg,1600,900);
+    doc.addImage(imgData,'JPEG',0,0,1600,900);
+    // Footer nomor & judul halaman tipis di sudut kanan bawah PDF
+    doc.setFontSize(18);
+    doc.setTextColor(pg.bg==='board'?220:110);
+    doc.text(`${pg.title} (${i+1}/${WB_PAGES.length}) — Program P3AS SMA S Al Kautsar`,1560,880,{align:'right'});
+  });
+  doc.save('catatan-papan-tulis-'+tglHariIni()+'.pdf');
+  toast(`PDF berhasil diunduh (${WB_PAGES.length} halaman)`);
+}
+function wbResetAll(){
+  wbSeq=1;
+  WB_PAGES=[{id:1,title:'Halaman 1',strokes:[],redoS:[],bg:'white'}];
+  wbCurIdx=0;
+  WBM.bg='white';
+  $('#wb-bg').value='white';
+  WBM.load([],[]);
+  wbRenderPageList();
+  toast('Semua halaman papan tulis telah di-reset ke Halaman 1');
+}
+
 function fitMain(){
   const st=$('#wb-stage'),cv=$('#wb-cv'),full=document.fullscreenElement===$('#wb'),aw=st.clientWidth;if(!aw)return;
   let w=aw,h=full?st.clientHeight:aw/(aw<640?1:16/9);cv.style.width=w+'px';cv.style.height=h+'px';WBM.resize();
 }
 function initBoards(){
-  WBM=new WB($('#wb-cv'),{bg:'white'});
-  const tool=t=>{WBM.tool=t;$$('#wb-tools button').forEach(x=>x.classList.toggle('on',x.dataset.tool===t));$('#wb-cv').style.cursor=t==='text'?'text':'crosshair';};
+  WBM=new WB($('#wb-cv'),{bg:'white',onchange:wbSyncCurrent});
+  wbRenderPageList();
+  const tool=t=>{WBM.tool=t;$$('#wb-tools button[data-tool]').forEach(x=>x.classList.toggle('on',x.dataset.tool===t));$('#wb-cv').style.cursor=t==='text'?'text':'crosshair';};
   const mark=()=>$$('#wb .sw').forEach(x=>x.classList.toggle('on',x.dataset.c.toLowerCase()===WBM.color.toLowerCase()));
-  $$('#wb-tools button').forEach(b=>b.onclick=()=>tool(b.dataset.tool));
+  $$('#wb-tools button[data-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.tool));
   $$('#wb .sw').forEach(b=>b.onclick=()=>{WBM.color=b.dataset.c;$('#wb-col').value=b.dataset.c;if(WBM.tool==='erase')tool('pen');mark();});
   $('#wb-col').oninput=e=>{WBM.color=e.target.value;if(WBM.tool==='erase')tool('pen');mark();};
   $('#wb-size').oninput=e=>{WBM.size=+e.target.value;};
   $('#wb-bg').onchange=e=>{WBM.bg=e.target.value;const dark=WBM.color.toLowerCase()==='#1f2937';
-    if(WBM.bg==='board'&&dark)WBM.color='#ffffff';else if(WBM.bg!=='board'&&WBM.color.toLowerCase()==='#ffffff')WBM.color='#1f2937';mark();WBM.render();};
-  $('#wb-undo').onclick=()=>WBM.undo();$('#wb-redo').onclick=()=>WBM.redo();$('#wb-clear').onclick=()=>{WBM.clear();toast('Papan dibersihkan. Tekan ↶ untuk mengembalikan.');};
-  $('#wb-save').onclick=()=>{const a=document.createElement('a');a.href=WBM.png();a.download='papan-tulis-'+tglHariIni()+'.png';document.body.appendChild(a);a.click();a.remove();toast('Gambar disimpan. Jika tidak terunduh, tekan lama/klik kanan pada papan lalu pilih Simpan gambar.');};
+    if(WBM.bg==='board'&&dark)WBM.color='#ffffff';else if(WBM.bg!=='board'&&WBM.color.toLowerCase()==='#ffffff')WBM.color='#1f2937';mark();WBM.render();wbSyncCurrent();};
+  $('#wb-undo').onclick=()=>WBM.undo();$('#wb-redo').onclick=()=>WBM.redo();
+  $('#wb-clear').onclick=()=>{WBM.clear();toast('Halaman ini dibersihkan. Tekan ↶ untuk mengembalikan.');};
+  $('#wb-save').onclick=()=>{const a=document.createElement('a');a.href=WBM.png();a.download=`${WB_PAGES[wbCurIdx].title.replace(/\s+/g,'-')}-${tglHariIni()}.png`;document.body.appendChild(a);a.click();a.remove();toast('Gambar halaman aktif disimpan');};
+  $('#wb-pdf').onclick=wbDownloadPDF;
+  $('#wb-add-pg').onclick=wbAddPage;
+  $('#wb-prev-pg').onclick=()=>wbSelectPage(wbCurIdx-1);
+  $('#wb-next-pg').onclick=()=>wbSelectPage(wbCurIdx+1);
+  $('#wb-reset').onclick=()=>{$('#wb-reset-modal').hidden=false;};
+  $('#wb-modal-cancel').onclick=()=>{$('#wb-reset-modal').hidden=true;};
+  $('#wb-modal-pdf-reset').onclick=()=>{wbDownloadPDF();$('#wb-reset-modal').hidden=true;wbResetAll();};
+  $('#wb-modal-only-reset').onclick=()=>{$('#wb-reset-modal').hidden=true;wbResetAll();};
   $('#wb-fs').onclick=()=>{const w=$('#wb');document.fullscreenElement?document.exitFullscreen():w.requestFullscreen();};
   document.addEventListener('fullscreenchange',()=>{fitMain();if(SLWB)fitInk();});
   if(window.ResizeObserver)new ResizeObserver(fitMain).observe($('#wb-stage'));else window.addEventListener('resize',fitMain);
