@@ -459,7 +459,7 @@ let TOPIK={PU:['Penalaran Deduktif','Penalaran Induktif','Penalaran Kuantitatif'
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 /* ============ KONFIGURASI BACKEND ============ */
-const API_URL='ISI_URL_WEB_APP_APPS_SCRIPT_/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbwCWj4z7pAQozd_rnBd_HsZA9rs1QLw4ILfbXc-NBZ9U8bf-d3eTXuk4ea0DpdY71JcLA/exec';
 const inGAS=typeof google!=='undefined'&&google.script&&google.script.run;
 const gs=(fn,...a)=>inGAS
   ?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))
