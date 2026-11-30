@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3f4f1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<title>P3AS-PK-PU-PM-SMA-AlKautsar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --moss:#3f4f1c;--moss2:#556b2f;--moss3:#6f8a3a;--ye:#f4c430;--ye2:#ffe082;--ye3:#fff6cf;
+  --bg:#f3f5e4;--card:#ffffff;--tx:#25301a;--mu:#6b7556;--bd:#dfe5c6;
+  --pr:#556b2f;--pr2:#3f4f1c;--hl:#f4f7e1;--ok:#2e7d32;--no:#b3261e;--wa:#b26a00;
+}
+@media(prefers-color-scheme:dark){:root{--bg:#161d0c;--card:#222c13;--tx:#eef2dc;--mu:#a9b48a;--bd:#3a4723;--hl:#2d3a18;--pr:#b5cc6a;--pr2:#d9e8a0;--ok:#81c784;--no:#f28b82;--wa:#ffb74d;--ye3:#3a3410}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--tx);font:16px/1.7 'Segoe UI',system-ui,Roboto,sans-serif;
+  background:radial-gradient(900px 500px at 100% -5%,#f4c43033,transparent 60%),radial-gradient(800px 500px at -5% 105%,#6f8a3a30,transparent 60%),var(--bg);background-attachment:fixed}
+/* ---------- Watermark ---------- */
+.wm{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wm span{transform:rotate(-24deg);white-space:nowrap;font:800 clamp(2.2rem,8vw,6.5rem)/1 Georgia,'Times New Roman',serif;letter-spacing:.12em;color:var(--moss2);opacity:.07;user-select:none}
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:30;color:#fff;background:linear-gradient(120deg,var(--moss) 0%,var(--moss2) 60%,#6b8230 100%);border-bottom:4px solid var(--ye);box-shadow:0 4px 18px #1b260a55}
+.hd{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo,.logo-fb{width:54px;height:54px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;border:3px solid var(--ye);flex:none;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.brand h1{margin:0;font-size:1.25rem;line-height:1.2;letter-spacing:.2px}
+.brand h1 small{font-weight:500;opacity:.8;font-size:.78rem;margin-left:6px}
+.tagline{display:block;color:var(--ye2);font-size:.8rem;font-weight:600;letter-spacing:.3px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{background:#ffffff14;border:1px solid #ffffff22;color:#fff;padding:8px 15px;border-radius:999px;font:inherit;font-size:.95rem;cursor:pointer;transition:.2s}
+nav button i{font-style:normal;margin-right:6px}
+nav button:hover{background:#ffffff2e;transform:translateY(-1px)}
+nav button.on{background:var(--ye);color:var(--moss);border-color:var(--ye);font-weight:700;box-shadow:0 2px 10px #f4c43066}
+/* ---------- Layout ---------- */
+main{position:relative;z-index:1;flex:1;width:100%;max-width:1080px;margin:0 auto;padding:20px 14px 48px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ye);border-radius:14px;padding:16px 20px;margin:14px 0;box-shadow:0 4px 14px #3f4f1c14}
+.bar,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+select,input[type=text],input[type=date],input:not([type]),input[type=number]{padding:9px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;min-width:0;transition:.15s}
+select:focus,input:focus{outline:none;border-color:var(--moss3);box-shadow:0 0 0 3px #f4c43055}
+.btn{background:linear-gradient(135deg,var(--moss2),var(--moss));color:#fff;border:0;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 10px #3f4f1c33;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #3f4f1c44}
+.btn.alt{background:var(--ye3);color:var(--moss);border:1.5px solid var(--ye);box-shadow:none}
+.btn:disabled{opacity:.4;transform:none}
+h2,h3{color:var(--pr2)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--bd);flex-wrap:wrap}
+.tab{background:none;border:0;padding:10px 16px;font:inherit;color:var(--mu);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;border-radius:8px 8px 0 0}
+.tab:hover{background:var(--hl)}
+.tab.on{color:var(--pr2);border-color:var(--ye);font-weight:700;background:var(--ye3)}
+.qtext{margin-bottom:10px}
+.opt{display:flex;gap:10px;padding:9px 13px;margin:7px 0;border:1.5px solid var(--bd);border-radius:10px;cursor:pointer;transition:.15s;background:var(--card)}
+.opt:hover{background:var(--ye3);border-color:var(--ye)}
+.opt b{color:var(--moss3)}
+.opt:has(input:checked){background:var(--hl);border-color:var(--moss3)}
+.isi{width:100%;max-width:280px}
+table.tb{border-collapse:collapse;width:100%}table.tb th,table.tb td{border:1px solid var(--bd);padding:7px 10px;text-align:left}
+table.tb th{background:var(--moss2);color:#fff}
+table.tb tr:nth-child(even) td{background:var(--hl)}
+table.tb td input[type=radio]{margin:0 auto;display:block}
+input[type=radio],input[type=checkbox]{accent-color:var(--moss2)}
+.scroll{overflow-x:auto}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;border-left:5px solid}
+.fb.ok{background:#2e7d3218;border-color:var(--ok)}.fb.no{background:#b3261e14;border-color:var(--no)}.fb.part{background:#f4c43030;border-color:var(--wa)}.fb.info{background:var(--ye3);border-color:var(--ye)}
+.formula{background:var(--hl);border-left:4px solid var(--moss3);padding:9px 14px;border-radius:8px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.grid label{display:flex;flex-direction:column;font-size:.88rem;color:var(--mu);gap:4px;font-weight:600}
+.tbar{display:flex;justify-content:space-between;align-items:center}
+.timer{font:800 1.7rem ui-monospace,monospace;color:var(--moss);background:var(--ye);padding:2px 16px;border-radius:10px}
+.navgrid{display:flex;flex-wrap:wrap;gap:5px}
+.navgrid button{width:36px;height:36px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;cursor:pointer}
+.navgrid .done{background:var(--moss2);color:#fff;border-color:var(--moss2)}.navgrid .cur{outline:3px solid var(--ye)}
+.stat{display:flex;gap:12px;flex-wrap:wrap}.stat div{flex:1;min-width:140px;text-align:center;background:var(--ye3);border:1px solid var(--ye);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.7rem;color:var(--pr2)}
+/* ---------- Slide ---------- */
+#stage{position:relative;background:linear-gradient(160deg,var(--card),var(--hl));border:1px solid var(--bd);border-top:6px solid var(--ye);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;aspect-ratio:16/9;min-height:420px;box-shadow:0 8px 26px #3f4f1c22}
+#stage::after{content:'UNGGUL · ISLAMI · GLOBAL';position:absolute;right:18px;bottom:64px;font:700 .8rem Georgia,serif;letter-spacing:.2em;color:var(--moss2);opacity:.35;pointer-events:none}
+#sl-body{flex:1;padding:28px 44px;overflow:auto;font-size:1.3rem}
+.sl-meta{color:var(--mu);font-size:.9rem;margin-bottom:12px}
+.sl-ans{margin-top:14px;padding:10px 16px;background:#2e7d3220;border-left:6px solid var(--ok);border-radius:8px}
+.sl-ctl{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--moss);border-top:3px solid var(--ye);align-items:center}
+.sl-ctl button,.sl-ctl select{padding:8px 14px;border:0;border-radius:9px;background:#ffffff1f;color:#fff;font:inherit;cursor:pointer}
+.sl-ctl select option{color:#222}
+.sl-ctl button:hover{background:#ffffff38}
+.sl-ctl .main{background:var(--ye);color:var(--moss);font-weight:800;margin-left:auto}
+#stage:fullscreen{border-radius:0;aspect-ratio:auto}#stage:fullscreen #sl-body{font-size:1.9rem;padding:48px 8vw}
+/* ---------- Media soal (gambar & PDF) ---------- */
+.qimg{display:block;max-width:100%;height:auto;margin:10px auto;border-radius:10px;border:1px solid var(--bd);background:#fff;cursor:zoom-in}
+.opt .qimg{max-height:170px;margin:4px 0;width:auto}
+.qpdfwrap{margin:10px 0}.qpdf{width:100%;height:min(70vh,560px);border:1px solid var(--bd);border-radius:10px;background:#fff}
+.pdflink{display:inline-block;margin-top:4px;font-size:.88rem;color:var(--pr2);font-weight:600}
+#sl-body .qimg{max-height:46vh;object-fit:contain}#sl-body .qpdf{height:52vh}
+#stage:fullscreen #sl-body .qimg{max-height:58vh}#stage:fullscreen #sl-body .qpdf{height:62vh}
+#lb{position:fixed;inset:0;z-index:100;background:#000c;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
+#lb img{max-width:96vw;max-height:94vh;border-radius:8px;background:#fff}
+/* Logo & identitas pada layar slide (ikut tampil saat fullscreen) */
+.sl-brand{position:absolute;top:12px;right:18px;z-index:3;display:flex;align-items:center;gap:10px;pointer-events:none}
+.sl-brand img,.sl-logo-fb{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;border:3px solid var(--ye);box-shadow:0 3px 10px #0003;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.sl-brand-tx{display:flex;flex-direction:column;text-align:right;line-height:1.25;color:var(--pr2);font-size:.9rem}
+.sl-brand-tx small{color:var(--mu);font-size:.72rem}
+#stage #sl-body{padding-top:76px}
+#stage:fullscreen .sl-brand{top:22px;right:34px;gap:16px}
+#stage:fullscreen .sl-brand img,#stage:fullscreen .sl-logo-fb{width:92px;height:92px;border-width:4px}
+#stage:fullscreen .sl-brand-tx{font-size:1.35rem}#stage:fullscreen .sl-brand-tx small{font-size:1rem}
+#stage:fullscreen #sl-body{padding-top:130px}
+@media(max-width:700px){.sl-brand-tx{display:none}.sl-brand img,.sl-logo-fb{width:42px;height:42px}#stage #sl-body{padding-top:62px}}
+/* ---------- Visualisasi data & geometri ---------- */
+figure.vz{margin:12px auto;text-align:center;max-width:620px}
+figure.vz figcaption{font-weight:700;color:var(--pr2);margin-bottom:6px;font-size:.95rem}
+.vz-svg{width:100%;height:auto;max-height:340px;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px}
+.vz-tb{max-width:560px;margin:0 auto}.vz-tb td,.vz-tb th{text-align:center!important}
+.vz-lg{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.85rem;margin-top:4px}
+.vz-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#sl-body figure.vz{max-width:560px}#sl-body .vz-svg{max-height:38vh}#stage:fullscreen #sl-body .vz-svg{max-height:46vh}
+/* ---------- Perapihan tampilan: form, toolbar, judul halaman, status absensi ---------- */
+html{background:var(--bg)}
+.wm span{opacity:.045}
+select,input[type=text],input[type=date],input:not([type]),input[type=number]{min-height:44px;padding:10px 12px;font-size:.97rem;width:100%}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:36px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23556b2f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 13px center}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px 14px;align-items:end;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ye);border-radius:14px;padding:14px 18px;margin:12px 0;box-shadow:0 4px 14px #3f4f1c14}
+.card .bar{background:none;border:0;box-shadow:none;padding:0;margin:12px 0 4px}
+.bar .btn{width:100%;min-height:44px}
+.bar [hidden]{display:none}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:700;color:var(--mu);letter-spacing:.2px;min-width:0}
+.sl-ctl select,.sl-ctl button{width:auto;min-height:0}
+.sl-ctl select{background-repeat:no-repeat;background-position:right 10px center;padding:8px 30px 8px 12px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/></svg>")}
+.pg-title{margin:4px 2px 10px}.pg-title h2{margin:0;font-size:1.4rem}.pg-title p{margin:2px 0 0;color:var(--mu);font-size:.92rem}
+h2{margin:.2em 0 .5em}
+.row .btn{min-height:42px}
+table.tb td.st{white-space:nowrap}
+.chip{position:relative;display:inline-flex;margin:2px 6px 2px 0;cursor:pointer}
+table.tb td.st .chip input{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}
+.chip span{padding:6px 14px;border-radius:999px;border:1.5px solid var(--bd);font-size:.88rem;font-weight:600;color:var(--mu);background:var(--card);transition:.15s}
+.chip:hover span{border-color:var(--moss3)}
+.chip.h input:checked+span{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.chip.i input:checked+span{background:var(--ye);border-color:var(--ye);color:var(--moss)}
+.chip.s input:checked+span{background:#3f8f8f;border-color:#3f8f8f;color:#fff}
+.chip.a input:checked+span{background:#b3261e;border-color:#b3261e;color:#fff}
+.chip input:focus-visible+span{outline:3px solid #f4c43088}
+#a-tbl td{vertical-align:middle}#a-tbl td small{color:var(--mu)}
+#a-tbl input{min-height:38px}
+@media(max-width:700px){.bar{grid-template-columns:1fr 1fr}.bar .btn,.bar .fld:only-child{grid-column:1/-1}.pg-title h2{font-size:1.2rem}}
+@media(max-width:440px){.bar{grid-template-columns:1fr}}
+/* ---------- Tampilan HP ---------- */
+@media(max-width:700px){
+  nav{flex-wrap:nowrap;gap:3px;overflow-x:auto;scrollbar-width:none}
+  nav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.25;white-space:nowrap;padding:6px 2px;font-size:.68rem;border-radius:10px}
+  nav button i{font-size:1.1rem;margin:0}
+  .hd{padding:8px 10px}
+  #a-tbl,#a-tbl tbody{display:block}
+  #a-tbl tr:first-child{display:none}
+  #a-tbl tr{display:grid;grid-template-columns:30px 1fr;gap:4px 8px;padding:10px 12px;margin:10px 0;border:1px solid var(--bd);border-left:4px solid var(--ye);border-radius:12px;background:var(--card)}
+  #a-tbl td,#a-tbl tr:nth-child(even) td{display:block;border:0;padding:2px 0;background:none}
+  #a-tbl td:nth-child(3),#a-tbl td:nth-child(4){grid-column:1/-1}
+  #a-tbl td:first-child{font-weight:700;color:var(--moss3)}
+  .chip span{padding:6px 12px}
+}
+/* ================= Desain: identitas, tipografi, hero, navigasi adaptif ================= */
+:root{--font:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  --star:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><g fill='none' stroke='%23f4c430' stroke-width='1'><rect x='14' y='14' width='28' height='28'/><rect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/><circle cx='28' cy='28' r='3'/></g><path d='M0 0l5 5M56 0l-5 5M0 56l5-5M56 56l-5-5' stroke='%23f4c430' stroke-width='1'/></svg>")}
+body,button,select,input{font-family:var(--font)}
+body{font-size:16px;line-height:1.65;letter-spacing:-.003em}
+h2,h3{font-weight:800;letter-spacing:-.015em}
+.card p,#m-teori p{max-width:72ch}
+main{max-width:1120px}
+header{position:sticky;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:var(--star);opacity:.14;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#0000 15%,#000);mask-image:linear-gradient(90deg,#0000 15%,#000)}
+.hd{position:relative;max-width:1120px}
+.brand h1{font-weight:800;letter-spacing:-.02em}
+.view:not([hidden]){animation:vin .2s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}*{transition:none!important}}
+:focus-visible{outline:3px solid #f4c43099;outline-offset:2px}
+/* Hero Materi: tiga pintu subtes */
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:28px 30px 26px;margin:6px 0 16px;background:linear-gradient(135deg,#3b4a1a,#58722e)}
+.hero::before{content:'';position:absolute;inset:0;background:var(--star);background-size:84px;opacity:.16;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,#0000 35%,#000);mask-image:linear-gradient(100deg,#0000 35%,#000)}
+.hero>*{position:relative}
+.hero h2{color:#fff;margin:0;font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.2;max-width:24ch}
+.hero p{margin:10px 0 0;max-width:56ch;color:#eef2d4;font-size:1rem}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.door{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;cursor:pointer;color:#fff;background:#ffffff14;border:1.5px solid #ffffff30;border-radius:14px;padding:12px 16px;transition:background .15s,border-color .15s}
+.door b{grid-row:1/3;font-size:1.9rem;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--ye)}
+.door span{font-weight:700;font-size:.98rem;line-height:1.25}
+.door small{color:#d8e2b4;font-size:.82rem}
+.door:hover{background:#ffffff26;border-color:#ffffff66}
+.door.on{background:var(--ye);border-color:var(--ye);color:var(--moss)}
+.door.on b,.door.on small{color:var(--moss)}
+.card{border-radius:16px;box-shadow:none}
+.bar{border-radius:16px}
+@media(max-width:1000px){.doors{gap:10px}.door{padding:10px 12px}.door b{font-size:1.6rem}}
+@media(max-width:900px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .hd{padding:9px 14px}
+  .brand h1 small{display:none}
+  nav{position:fixed;left:0;right:0;bottom:0;margin:0;width:auto;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;overflow:visible;background:#34431a;border-top:3px solid var(--ye);padding:5px 6px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -8px 22px #0005}
+  nav button{display:flex;flex-direction:column;align-items:center;gap:1px;flex:none;min-width:0;padding:6px 0;border:0;border-radius:12px;background:none;font-size:.7rem;font-weight:600;line-height:1.2;color:#dfe8bf}
+  nav button i{font-size:1.25rem;margin:0}
+  nav button:hover{background:#ffffff14;transform:none}
+  nav button.on{background:var(--ye);color:var(--moss);box-shadow:none}
+  #toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px){
+  .hero{padding:20px 18px;border-radius:18px}
+  .doors{grid-template-columns:1fr;margin-top:16px}
+  .door b{font-size:1.5rem;min-width:2.1ch}
+}
+@media(max-width:400px){nav button{font-size:.64rem}}
+/* ================= Papan tulis digital ================= */
+.wb{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.wb-tools{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 12px;background:var(--hl);border-bottom:1px solid var(--bd);align-items:center}
+.wb-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wb-tools button,.wb-tools select{min-height:38px;width:auto;padding:6px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-weight:600;font-size:.88rem;cursor:pointer}
+.wb-tools select{padding-right:32px}
+.wb-tools button:hover{border-color:var(--moss3)}
+.wb-tools button.on{background:var(--moss2);border-color:var(--moss2);color:#fff}
+.wb-sws{display:flex;gap:6px;align-items:center}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid #0003;cursor:pointer;display:inline-block;box-sizing:border-box}
+.sw.on{outline:3px solid var(--ye);outline-offset:1px}
+#wb-col{width:34px;height:34px;min-height:0;padding:0;border:0;background:none;cursor:pointer}
+.wb-size{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--mu)}
+.wb-size input{width:96px;min-height:0;padding:0;accent-color:var(--moss2)}
+.wb-stage{position:relative;display:flex;justify-content:center;align-items:flex-start;background:#e8eed2;line-height:0}
+#wb-cv{display:block;cursor:crosshair;touch-action:none;max-width:100%}
+.wb-text{position:absolute;z-index:3;min-width:140px;background:#fff9;border:2px dashed var(--ye);border-radius:6px;padding:0 6px;font-family:var(--font);font-weight:700;line-height:1.3;outline:none}
+.wb:fullscreen{background:var(--bg)}
+.wb:fullscreen .wb-stage{flex:1;min-height:0}
+/* coretan di atas slide */
+#sl-cv{position:absolute;left:0;top:0;right:0;bottom:58px;width:100%;height:calc(100% - 58px);z-index:5;pointer-events:none}
+#sl-cv.on{pointer-events:auto;cursor:crosshair}
+#sl-ink{position:absolute;z-index:6;left:12px;top:12px;display:flex;gap:6px;align-items:center;padding:6px 8px;background:#2f3d14ee;border:2px solid var(--ye);border-radius:14px;box-shadow:0 6px 18px #0005}
+#sl-ink[hidden]{display:none}
+#sl-ink button{width:38px;height:38px;border:0;border-radius:10px;background:#ffffff1f;color:#fff;font-size:1.05rem;cursor:pointer}
+#sl-ink button.on{background:var(--ye)}
+#sl-ink i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;cursor:pointer;display:inline-block}
+.sl-ctl button.act{background:var(--ye);color:var(--moss);font-weight:800}
+#stage:fullscreen #sl-ink button{width:48px;height:48px;font-size:1.3rem}
+@media(max-width:900px){nav{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:700px){.wb-tools{flex-direction:column;align-items:stretch;gap:6px;padding:8px}.wb-grp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wb-grp>*{flex:none}.wb-tools button,.wb-tools select{white-space:nowrap;min-height:36px;padding:5px 10px}#sl-ink{left:6px;top:6px;gap:4px;padding:4px 6px}#sl-ink button{width:34px;height:34px}}
+.fld.off{opacity:.45}
+.bar-note{grid-column:1/-1;margin:0;padding:8px 12px;background:var(--ye3);border-left:4px solid var(--ye);border-radius:8px;font-size:.88rem;line-height:1.5}
+.bar-note[hidden]{display:none}
+.katex{font-size:1.08em;text-indent:0}
+.katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.opt .katex-display,.fb .katex-display{margin:.3em 0}
+.opt span{min-width:0}
+#sl-body .katex{font-size:1.1em}
+/* ---------- Footer ---------- */
+footer{position:relative;z-index:1;margin-top:auto;background:linear-gradient(120deg,var(--moss),#2f3d14);color:#e8efcf;border-top:4px solid var(--ye);text-align:center;padding:18px 16px 20px}
+footer .ft-wm{font:800 .95rem Georgia,serif;letter-spacing:.35em;color:var(--ye);margin-bottom:6px}
+footer p{margin:2px 0;font-size:.85rem;opacity:.9}
+footer b{color:var(--ye2)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,12px);width:max-content;max-width:min(92vw,560px);background:#2f3d14;color:#fff;border-left:6px solid var(--ye);padding:12px 20px;border-radius:12px;box-shadow:0 10px 30px #000a;font-size:.95rem;line-height:1.5;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s;z-index:500}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#toast.bad{background:#7a1f16;border-color:#ffb4a8}
+@media(max-width:700px){.hd{padding:8px 12px}nav{margin-left:0;width:100%}nav button{flex:1 1 auto;padding:7px 10px;font-size:.85rem}#sl-body{padding:16px;font-size:1.05rem}.sl-ctl .main{margin-left:0}.brand h1{font-size:1.05rem}.logo,.logo-fb{width:44px;height:44px}}
+@media print{header,footer,.wm,.sl-ctl{display:none}}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"><span>UNGGUL · ISLAMI · GLOBAL</span></div>
+<header>
+  <div class="hd">
+    <div class="brand">
+      <img class="logo" alt="Logo SMA S Al Kautsar" referrerpolicy="no-referrer"
+        src="https://drive.google.com/thumbnail?id=1d698Ummdjz0mjcv4LZ6UUw-Vm7wwhoau&sz=w200"
+        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fb',textContent:'🎓'}))">
+      <div>
+        <h1>UTBK-SNBT Belajar <small>PU · PK · PM</small></h1>
+        <span class="tagline">Program P3AS · SMA S Al Kautsar Bandar Lampung</span>
+      </div>
+    </div>
+    <nav>
+      <button data-v="materi" class="on"><i>📘</i><span>Materi</span></button>
+      <button data-v="slide"><i>🖥️</i><span>Slide</span></button>
+      <button data-v="latihan"><i>✏️</i><span>Latihan</span></button>
+      <button data-v="tryout"><i>⏱️</i><span>Tryout</span></button>
+      <button data-v="papan"><i>🖍️</i><span>Papan</span></button>
+      <button data-v="absensi"><i>🗓️</i><span>Absensi</span></button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<!-- ========== MATERI ========== -->
+<section id="v-materi" class="view">
+  <div class="hero">
+    <div class="hero-tx">
+      <h2>Latihan penalaran yang terarah untuk UTBK-SNBT</h2>
+      <p>Mulai dari materi, uji lewat latihan, lalu ukur kesiapan dengan tryout berskor IRT.</p>
+    </div>
+    <div class="doors" id="doors"></div>
+  </div>
+  <div class="bar">
+    <label class="fld">Subtes<select id="m-sub"></select></label>
+    <label class="fld">Topik<select id="m-top"></select></label>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-t="m-teori">Teori & Konsep</button>
+    <button class="tab" data-t="m-contoh">Contoh Soal & Pembahasan</button>
+    <button class="tab" data-t="m-gen">Generator Soal Tambahan</button>
+  </div>
+  <div id="m-teori" class="pane card"></div>
+  <div id="m-contoh" class="pane" hidden></div>
+  <div id="m-gen" class="pane" hidden>
+    <div class="bar">
+      <label class="fld">Tingkat kesulitan<select id="g-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select></label>
+      <button class="btn" onclick="genLocal()">🎲 Generate Soal</button>
+    </div>
+    <div id="g-box" class="card" hidden>
+      <div id="g-q"></div>
+      <div class="row"><button class="btn" onclick="genCek()">Periksa</button><button class="btn alt" onclick="genPemb()">Lihat Pembahasan</button></div>
+      <div id="g-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE ========== -->
+<section id="v-slide" class="view" hidden>
+  <div class="pg-title"><h2>🖥️ Slide Presentasi Soal</h2><p>Satu soal per slide untuk pembelajaran di kelas. Jawaban dan pembahasan ditampilkan bertahap.</p></div>
+  <div class="bar">
+    <label class="fld">Subtes<select id="s-sub"></select></label>
+    <label class="fld">Topik<select id="s-top"></select></label>
+    <label class="fld">Sumber soal<select id="s-src"><option value="bank">Bank soal (Spreadsheet)</option><option value="gen">Hasil generate (8 slide)</option><option value="modul">Modul P3AS 2026/2027</option></select></label>
+    <label class="fld" id="s-lv-wrap" hidden>Tingkat kesulitan<select id="s-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select></label>
+    <button class="btn" onclick="slideStart()">▶ Mulai</button>
+    <p class="bar-note" id="s-note" hidden>Sumber <b>Modul P3AS 2026/2027</b>: pilih <b>subtes</b> untuk menentukan modulnya (PU, PK, atau PM). Topik tidak berlaku; slide tampil berurutan menurut nomor soal pada modul.</p>
+  </div>
+  <div id="stage" hidden>
+    <div class="sl-brand">
+      <span class="sl-brand-tx"><b>Program P3AS</b><small>SMA S Al Kautsar Bandar Lampung</small></span>
+      <img alt="Logo SMA S Al Kautsar" referrerpolicy="no-referrer"
+        src="https://drive.google.com/thumbnail?id=1d698Ummdjz0mjcv4LZ6UUw-Vm7wwhoau&sz=w300"
+        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sl-logo-fb',textContent:'🎓'}))">
+    </div>
+    <div id="sl-body"></div>
+    <canvas id="sl-cv"></canvas>
+    <div id="sl-ink" hidden>
+      <button data-k="pen" class="on" title="Pena">✏️</button><button data-k="hl" title="Stabilo">🖍️</button><button data-k="erase" title="Penghapus">🧽</button>
+      <i data-c="#e11d48" style="background:#e11d48"></i><i data-c="#2563eb" style="background:#2563eb"></i><i data-c="#111827" style="background:#111827"></i><i data-c="#f4c430" style="background:#f4c430"></i>
+      <button data-k="undo" title="Urungkan">↶</button><button data-k="clear" title="Bersihkan">🗑️</button><button data-k="close" title="Selesai">✕</button>
+    </div>
+    <div class="sl-ctl">
+      <button onclick="slideGo(-1)">◀ Sebelumnya</button>
+      <button id="sl-rev" class="main" onclick="slideReveal()">Tampilkan Jawaban ▸</button>
+      <button onclick="slideGo(1)">Berikutnya ▶</button>
+      <select id="sl-jump" onchange="si=+this.value;st=0;slideRender()"></select>
+      <button id="sl-pen" onclick="slideInk()">✏️ Coret</button>
+      <button onclick="slideFS()">⛶ Fullscreen</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LATIHAN ========== -->
+<section id="v-latihan" class="view" hidden>
+  <div class="pg-title"><h2>✏️ Latihan Soal</h2><p>Jawab soal dan dapatkan umpan balik beserta pembahasan secara langsung.</p></div>
+  <div class="bar">
+    <label class="fld">Kelas<select id="l-kelas"></select></label>
+    <label class="fld">Nama<select id="l-nama"></select></label>
+    <label class="fld">Subtes<select id="l-sub"></select></label>
+    <label class="fld">Topik<select id="l-top"></select></label>
+    <label class="fld">Tipe soal<select id="l-tipe"><option value="">Semua tipe</option><option value="PG">Pilihan Ganda</option><option value="TB">Tabel Benar-Salah</option><option value="PQ">P vs Q</option><option value="KD">Kecukupan Data</option><option value="ISIAN">Isian Singkat</option></select></label>
+    <label class="fld">Jumlah soal<input id="l-n" type="number" value="10" min="1" max="50"></label>
+    <button class="btn" onclick="latStart()">Mulai Latihan</button>
+  </div>
+  <div id="l-list"></div>
+  <div id="l-sum" class="card" hidden></div>
+</section>
+
+<!-- ========== TRYOUT ========== -->
+<section id="v-tryout" class="view" hidden>
+  <div id="t-setup" class="card">
+    <h2>Simulasi Tryout UTBK-SNBT</h2>
+    <p>Pilih <b>Semua subtes</b> untuk paket lengkap <b>PU → PK → PM</b>, atau pilih subtes/topik tertentu. Ada timer per subtes, otomatis lanjut saat waktu habis. Skor dihitung dengan IRT 2PL (estimasi θ metode EAP), skala 200–1000.</p>
+    <div class="bar">
+      <label class="fld">Kelas<select id="t-kelas"></select></label>
+      <label class="fld">Nama<select id="t-nama"></select></label>
+      <label class="fld">Subtes<select id="t-sub"></select></label>
+      <label class="fld">Topik<select id="t-top"></select></label>
+      <button class="btn" onclick="toStart()">▶ Mulai Tryout</button>
+    </div>
+  </div>
+  <div id="t-run" hidden>
+    <div class="card tbar"><b id="t-title"></b><span class="timer" id="t-timer">00:00</span></div>
+    <div id="t-nav" class="navgrid"></div>
+    <div class="card"><div id="t-q"></div></div>
+    <div class="row"><button id="t-prev" class="btn alt" onclick="toGo(tq-1)">◀ Sebelumnya</button><button id="t-next" class="btn" onclick="toNext()">Berikut ▸</button></div>
+  </div>
+  <div id="t-result" hidden></div>
+</section>
+
+<!-- ========== PAPAN TULIS ========== -->
+<section id="v-papan" class="view" hidden>
+  <div class="pg-title"><h2>🖍️ Papan Tulis Digital</h2><p>Tulis, gambar, dan jelaskan langsung di layar. Mendukung sentuhan, stylus, dan mouse.</p></div>
+  <div class="wb" id="wb">
+    <div class="wb-tools">
+      <div class="wb-grp" id="wb-tools">
+        <button data-tool="pen" class="on">✏️ Pena</button><button data-tool="hl">🖍️ Stabilo</button><button data-tool="erase">🧽 Hapus</button>
+        <button data-tool="line">╱ Garis</button><button data-tool="rect">▭ Persegi</button><button data-tool="ellipse">◯ Elips</button><button data-tool="text">T Teks</button>
+      </div>
+      <div class="wb-grp">
+        <span class="wb-sws"><i class="sw on" data-c="#1f2937" style="background:#1f2937"></i><i class="sw" data-c="#ffffff" style="background:#fff"></i><i class="sw" data-c="#556b2f" style="background:#556b2f"></i><i class="sw" data-c="#f4c430" style="background:#f4c430"></i><i class="sw" data-c="#e11d48" style="background:#e11d48"></i><i class="sw" data-c="#2563eb" style="background:#2563eb"></i><input type="color" id="wb-col" value="#1f2937" title="Warna lain"></span>
+        <label class="wb-size">Tebal <input type="range" id="wb-size" min="1" max="24" value="4"></label>
+        <select id="wb-bg" title="Latar papan"><option value="white">Papan putih</option><option value="board">Papan hijau</option><option value="grid">Kotak-kotak</option><option value="lines">Garis buku</option></select>
+      </div>
+      <div class="wb-grp">
+        <button id="wb-undo" title="Urungkan (Ctrl+Z)">↶</button><button id="wb-redo" title="Ulangi (Ctrl+Y)">↷</button><button id="wb-clear">🗑️ Bersihkan</button><button id="wb-save">💾 Simpan</button><button id="wb-fs">⛶ Layar penuh</button>
+      </div>
+    </div>
+    <div class="wb-stage" id="wb-stage"><canvas id="wb-cv"></canvas></div>
+  </div>
+</section>
+
+<!-- ========== ABSENSI ========== -->
+<section id="v-absensi" class="view" hidden>
+  <div class="pg-title"><h2>🗓️ Absensi Kelas</h2><p>Catat kehadiran siswa; data tersimpan otomatis ke Google Spreadsheet.</p></div>
+  <div class="card">
+    <div class="grid">
+      <label>Tanggal (otomatis)<input type="text" id="a-tgl" readonly style="background:var(--hl);font-weight:600"></label>
+      <label>Kelas / Rombel<select id="a-kelas" onchange="abLoad()"></select></label>
+      <label>Subtes / Materi KBM<select id="a-materi"></select><input id="a-materi2" type="text" placeholder="Tulis materi sendiri" hidden></label>
+      <label>Guru / Pengajar<select id="a-guru"><option value="">— pilih guru —</option></select></label>
+    </div>
+  </div>
+  <div class="card" id="a-box" hidden>
+    <div class="row"><button class="btn alt" onclick="abAll()">✔ Tandai Semua Hadir</button></div>
+    <div class="scroll"><table class="tb" id="a-tbl"></table></div>
+    <div class="row"><button class="btn" onclick="abSave()">💾 Simpan Absensi</button></div>
+    <div id="a-rekap"></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="ft-wm">UNGGUL · ISLAMI · GLOBAL</div>
+  <p>Hak Cipta © <span id="yr">2026</span> <b>Program P3AS SMA S Al Kautsar Bandar Lampung</b>. Seluruh hak dilindungi.</p>
+  <p>Materi, soal, dan sistem penilaian aplikasi ini hanya untuk keperluan pembelajaran peserta didik.</p>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<div id="toast"></div>
+<script>
+/* ================= Konstanta & util ================= */
+const OPSI_PQ=['$P > Q$','$P < Q$','$P = Q$','Hubungan $P$ dan $Q$ tidak dapat ditentukan'];
+const OPSI_KD=[
+  'Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup',
+  'Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup',
+  'DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup',
+  'Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA juga cukup',
+  'Pernyataan (1) dan (2) BERSAMA-SAMA tidak cukup untuk menjawab pertanyaan'
+];
+const TIPE_NAMA={PG:'Pilihan Ganda',TB:'Benar-Salah',PQ:'Hubungan P dan Q',KD:'Kecukupan Data',ISIAN:'Isian Singkat'};
+const SUBNAMA={PU:'Penalaran Umum',PK:'Pengetahuan Kuantitatif',PM:'Penalaran Matematika'};
+let TOPIK={PU:['Penalaran Deduktif','Penalaran Induktif','Penalaran Kuantitatif'],PK:['Aljabar & Fungsi','Geometri','Kecukupan Data','Kuantitas P vs Q'],PM:['Pemodelan Kontekstual','Interpretasi Data/Grafik','Geometri Terapan']};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* ============ KONFIGURASI BACKEND ============ */
+const API_URL='ISI_URL_WEB_APP_APPS_SCRIPT_/exec';
+const inGAS=typeof google!=='undefined'&&google.script&&google.script.run;
+const gs=(fn,...a)=>inGAS
+  ?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))
+  :(API_URL.indexOf('ISI_URL')===0
+    ?Promise.reject(new Error('API_URL belum diisi. Buka index.html lalu isi URL Web App Apps Script (berakhiran /exec).'))
+    :fetch(API_URL,{method:'POST',body:JSON.stringify({fn:fn,args:a})})
+      .then(r=>r.text())
+      .then(t=>{let j;try{j=JSON.parse(t);}catch(e){throw new Error('Respons server tidak valid. Pastikan URL web app benar dan akses diatur "Anyone".');}
+        if(!j.ok)throw new Error(j.error);return j.data;}));
+
+/* ================= Mesin render LaTeX (KaTeX) terpusat ================= */
+const KATEX_OPT={
+  delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'\\[',right:'\\]',display:true},
+    {left:'\\(',right:'\\)',display:false},
+    {left:'$',right:'$',display:false}
+  ],
+  throwOnError:false,
+  errorColor:'#b3261e',
+  strict:'ignore',
+  output:'html',
+  ignoredTags:['script','noscript','style','textarea','pre','code','canvas','svg'],
+  ignoredClasses:['wb-text','nm','katex']
+};
+const _mjQ=[];
+function runLatexOnNode(node){
+  if(!node||node.nodeType!==1)return;
+  if(typeof renderMathInElement==='function'){
+    try{renderMathInElement(node,KATEX_OPT);}catch(e){}
+  }else if(_mjQ.indexOf(node)<0){
+    _mjQ.push(node);
+  }
+}
+const mj=el=>{
+  const targets=el?(Array.isArray(el)?el:[el]):[document.body];
+  targets.forEach(n=>{
+    if(!n||n.nodeType!==1)return;
+    runLatexOnNode(n);
+    if(n.hidden){
+      const wasHidden=n.hidden;
+      n.hidden=false;
+      runLatexOnNode(n);
+      n.hidden=wasHidden;
+    }
+  });
+};
+window.addEventListener('load',()=>{
+  const pending=_mjQ.splice(0);
+  pending.forEach(mj);
+  mj(document.body);
+});
+
+let _tt;const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.classList.toggle('bad',!!bad);t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),bad?7000:2800);};
+const err=e=>{let m=String(e&&e.message?e.message:e).replace(/^(Error:\s*)+/,'');if(m.length>240)m=m.slice(0,240)+'…';toast(m,true);};
+const findKey=(o,t)=>Object.keys(o).find(k=>k.toLowerCase()===String(t||'').trim().toLowerCase());
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[rnd(0,a.length-1)],K=l=>({mudah:1,sedang:2,sulit:3}[l]||2);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+
+/* ================= Navigasi & selector ================= */
+function show(v){
+  if(v==='papan'&&typeof WBM!=='undefined'&&WBM)requestAnimationFrame(fitMain);
+  $$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+  $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  const activeSec=$('#v-'+v);
+  if(activeSec)mj(activeSec);
+}
+$$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function buildDoors(){
+  $('#doors').innerHTML=Object.keys(SUBNAMA).map(k=>`<button class="door" data-s="${k}"><b>${k}</b><span>${SUBNAMA[k]}</span><small>${TOPIK[k].length} topik</small></button>`).join('');
+  $$('.door').forEach(d=>d.onclick=()=>{const S=$('#m-sub');S.value=d.dataset.s;S.dispatchEvent(new Event('change'));$('#m-top').focus();});
+}
+function ddSubTop(subId,topId,semua,cb){
+  const S=$(subId),T=$(topId);
+  S.innerHTML='<option value="">— Pilih Subtes —</option>'+Object.keys(SUBNAMA).map(k=>`<option value="${k}">${k} – ${SUBNAMA[k]}</option>`).join('');
+  const f=()=>{T.innerHTML='<option value="">— Pilih Topik —</option>'+(S.value?(semua?'<option value="*">Semua topik</option>':'')+TOPIK[S.value].map(t=>`<option>${t}</option>`).join(''):'');cb&&cb();};
+  S.onchange=f;T.onchange=()=>cb&&cb();f();
+}
+function tryoutDropdown(){
+  const S=$('#t-sub'),T=$('#t-top');
+  S.innerHTML='<option value="">— Pilih Subtes —</option><option value="*">Semua subtes (PU · PK · PM)</option>'+Object.keys(SUBNAMA).map(k=>`<option value="${k}">${k} – ${SUBNAMA[k]}</option>`).join('');
+  const f=()=>{T.innerHTML=S.value==='*'?'<option value="*">Semua topik</option>':'<option value="">— Pilih Topik —</option>'+(S.value?'<option value="*">Semua topik</option>'+TOPIK[S.value].map(t=>`<option>${t}</option>`).join(''):'');};
+  S.onchange=f;f();
+}
+$$('.tab').forEach(b=>b.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.pane').forEach(p=>p.hidden=p.id!==b.dataset.t);
+  const targetPane=$('#'+b.dataset.t);
+  if(targetPane)mj(targetPane);
+});
+
+/* ================= Render & jawaban soal (dipakai semua menu) ================= */
+const opsList=q=>q.Tipe=='PQ'?OPSI_PQ:q.Tipe=='KD'?OPSI_KD:(q.Opsi||[]);
+function renderQ(q,host,pre){
+  let h=`<div class="qtext">${q.Soal}</div>${vizAll(q.Visual)}`;
+  if(q.Tipe=='TB')h+='<div class="scroll"><table class="tb"><tr><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr>'+q.Opsi.map((s,i)=>`<tr><td>${s}</td><td><input type="radio" name="${pre}s${i}" value="B"></td><td><input type="radio" name="${pre}s${i}" value="S"></td></tr>`).join('')+'</table></div>';
+  else if(q.Tipe=='ISIAN')h+=`<input class="isi" type="text" inputmode="decimal" placeholder="Ketik jawaban (angka)" id="${pre}isi">`;
+  else h+=opsList(q).map((o,i)=>`<label class="opt"><input type="radio" name="${pre}o" value="${'ABCDE'[i]}"><b>${'ABCDE'[i]}.</b><span>${o}</span></label>`).join('');
+  host.innerHTML=h;mj(host);
+}
+function getAns(q,pre){
+  if(q.Tipe=='TB'){const r=q.Opsi.map((_,i)=>(document.querySelector(`input[name="${pre}s${i}"]:checked`)||{}).value);return r.every(x=>x)?r.join(','):'';}
+  if(q.Tipe=='ISIAN')return(document.getElementById(pre+'isi').value||'').trim();
+  const c=document.querySelector(`input[name="${pre}o"]:checked`);return c?c.value:'';
+}
+function setAns(q,pre,v){
+  if(!v)return;
+  if(q.Tipe=='TB')v.split(',').forEach((x,i)=>{const e=document.querySelector(`input[name="${pre}s${i}"][value="${x}"]`);if(e)e.checked=true;});
+  else if(q.Tipe=='ISIAN')document.getElementById(pre+'isi').value=v;
+  else{const e=document.querySelector(`input[name="${pre}o"][value="${v}"]`);if(e)e.checked=true;}
+}
+function gradeLocal(q,a){
+  a=String(a||'');if(!a)return 0;
+  if(q.Tipe=='TB'){const k=q.Kunci.split(','),u=a.split(',');return k.filter((x,i)=>x==u[i]).length/k.length;}
+  if(q.Tipe=='ISIAN')return Math.abs(parseFloat(a.replace(',','.'))-parseFloat(String(q.Kunci).replace(',','.')))<1e-6?1:0;
+  return a==q.Kunci?1:0;
+}
+function kunciLatex(q){
+  if(q.Tipe=='TB'){
+    return q.Kunci.split(',').map((x,i)=>`Pernyataan ${i+1}: $\\text{${x.trim()==='B'?'Benar':'Salah'}}$`).join(' · ');
+  }
+  return `$\\text{${String(q.Kunci).trim()}}$`;
+}
+const kunciTxt=q=>q.Tipe=='TB'?q.Kunci.split(',').map((x,i)=>`${i+1}${x}`).join(' · '):q.Kunci;
+const fbHtml=(frac,kunciDisp,pemb)=>`<div class="fb ${frac==1?'ok':frac>0?'part':'no'}">${frac==1?'✔ Benar':frac>0?'◐ Sebagian benar':'✘ Salah'} · Kunci: <b>${kunciDisp}</b><div>${pemb||''}</div></div>`;
+
+/* ================= Visualisasi data & geometri ================= */
+const PAL=['#556b2f','#f4c430','#3f8f8f','#c0563b','#7a5aa6'];
+const esc=t=>String(t).replace(/&/g,'&').replace(/</g,'<');
+const num=t=>{const m=String(t).replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN;};
+const items=t=>String(t||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('=');return i<0?[x,'']:[x.slice(0,i).trim(),x.slice(i+1).trim()];});
+const kvObj=t=>Object.fromEntries(items(t).map(([k,v])=>[k.toLowerCase(),v]));
+const niceMax=v=>{const e=Math.pow(10,Math.floor(Math.log10(v||1))),f=v/e;return(f<=1?1:f<=2?2:f<=5?5:10)*e;};
+const legendHtml=l=>l?'<div class="vz-lg">'+String(l).split(',').map((x,i)=>`<span><i style="background:${PAL[i%5]}"></i>${esc(x.trim())}</span>`).join('')+'</div>':'';
+function vzTable(data){
+  const rows=String(data).split(';').map(r=>r.split(',').map(c=>c.trim())).filter(r=>r.join(''));
+  return '<div class="scroll"><table class="tb vz-tb">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')+'</tr>').join('')+'</table></div>';
+}
+function vzChart(kind,data,unit,legend){
+  const rows=items(data).map(([k,v])=>[k,String(v).split(',').map(num)]);
+  const ns=Math.max(...rows.map(r=>r[1].length)),W=540,H=300,L=54,R=16,T=20,B=44,pw=W-L-R,ph=H-T-B,n=rows.length,slot=pw/n;
+  const mx=niceMax(Math.max(...rows.flatMap(r=>r[1].filter(x=>!isNaN(x))),1)),y=v=>T+ph-v/mx*ph;
+  let g=`<svg class="vz-svg" viewBox="0 0 ${W} ${H}" role="img">`;
+  for(let i=0;i<=5;i++){const v=mx/5*i;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="${L-6}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="currentColor">${+v.toFixed(2)}</text>`;}
+  g+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}" stroke="currentColor" opacity=".5"/><line x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}" stroke="currentColor" opacity=".5"/>`;
+  rows.forEach((r,i)=>{
+    const cx=L+slot*i+slot/2;
+    g+=`<text x="${cx}" y="${T+ph+17}" font-size="12" text-anchor="middle" fill="currentColor">${esc(r[0])}</text>`;
+    if(kind=='bar'){const bw=Math.min(46,slot*.7/ns);r[1].forEach((v,s)=>{const x=cx-bw*ns/2+bw*s;g+=`<rect x="${x}" y="${y(v)}" width="${bw-2}" height="${T+ph-y(v)}" rx="3" fill="${PAL[s%5]}"/><text x="${x+(bw-2)/2}" y="${y(v)-4}" font-size="11" text-anchor="middle" fill="currentColor">${v}</text>`;});}
+  });
+  if(kind=='line')for(let s=0;s<ns;s++){const pts=rows.map((r,i)=>[L+slot*i+slot/2,y(r[1][s]||0),r[1][s]]);
+    g+=`<polyline fill="none" stroke="${PAL[s%5]}" stroke-width="3" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${PAL[s%5]}"/><text x="${p[0]}" y="${p[1]-9}" font-size="11" text-anchor="middle" fill="currentColor">${p[2]}</text>`).join('');}
+  if(unit)g+=`<text x="12" y="${T+ph/2}" font-size="11" fill="currentColor" text-anchor="middle" transform="rotate(-90 12 ${T+ph/2})">${esc(unit)}</text>`;
+  return g+'</svg>'+legendHtml(legend);
+}
+function vzPie(data){
+  const it=items(data).map(([k,v])=>[k,num(v)]),tot=it.reduce((a,b)=>a+b[1],0),cx=120,cy=120,r=100;
+  let a0=-Math.PI/2,g='<svg class="vz-svg" viewBox="0 0 470 240" role="img">';
+  it.forEach(([k,v],i)=>{
+    const a1=a0+v/tot*2*Math.PI,x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),am=(a0+a1)/2;
+    g+=`<path d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${v/tot>.5?1:0} 1 ${x1},${y1} Z" fill="${PAL[i%5]}" stroke="#fff" stroke-width="2"/>`
+      +`<text x="${cx+r*.62*Math.cos(am)}" y="${cy+r*.62*Math.sin(am)+4}" font-size="12" font-weight="700" text-anchor="middle" fill="#222">${Math.round(v/tot*1000)/10}%</text>`
+      +`<rect x="250" y="${30+i*26}" width="14" height="14" rx="3" fill="${PAL[i%5]}"/><text x="272" y="${42+i*26}" font-size="13" fill="currentColor">${esc(k)} (${v})</text>`;a0=a1;});
+  return g+'</svg>';
+}
+function vzGeo(kind,data){
+  const o=kvObj(data),lab=(k,d)=>esc(o[k]!==undefined?o[k]:(d||'')),has=k=>o[k]!==undefined;
+  const sv=(w,h,b)=>`<svg class="vz-svg" viewBox="0 0 ${w} ${h}" role="img">${b}</svg>`;
+  const T=(x,y,t,a)=>`<text x="${x}" y="${y}" font-size="14" font-weight="600" text-anchor="${a||'middle'}" fill="currentColor">${t}</text>`;
+  const F='fill="#f4c43055" stroke="#556b2f" stroke-width="2.5"',D='stroke="#c0563b" stroke-width="2" stroke-dasharray="6 4"';
+  if(kind=='siku'){
+    let a=num(o.alas),t=num(o.tinggi),m=num(o.miring);
+    if(isNaN(a)&&!isNaN(t)&&!isNaN(m))a=Math.sqrt(m*m-t*t);
+    if(isNaN(t)&&!isNaN(a)&&!isNaN(m))t=Math.sqrt(m*m-a*a);
+    if(isNaN(a)&&isNaN(t)&&!isNaN(m)){a=m*.8;t=m*.6;}
+    if(isNaN(a)||isNaN(t)){a=4;t=3;}
+    const s=Math.min(260/a,170/t),W=a*s,H=t*s,x0=60,y0=24+H;
+    return sv(430,y0+38,`<path d="M${x0},${y0} L${x0+W},${y0} L${x0},${y0-H} Z" ${F}/><path d="M${x0},${y0-14}h14v14" fill="none" stroke="#556b2f" stroke-width="2"/>`
+      +T(x0+W/2,y0+24,lab('alas'))+T(x0-10,y0-H/2+5,lab('tinggi'),'end')+T(x0+W/2+16,y0-H/2-6,lab('miring'),'start'));
+  }
+  if(kind=='persegipanjang'){
+    let p=num(o.p),l=num(o.l);if(isNaN(p)||isNaN(l)){p=3;l=2;}
+    const s=Math.min(280/p,150/l),W=p*s,H=l*s,x0=56,y0=20;
+    return sv(430,y0+H+40,`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" ${F}/>`+T(x0+W/2,y0+H+24,lab('p'))+T(x0-10,y0+H/2+5,lab('l'),'end')
+      +(has('diagonal')?`<line x1="${x0}" y1="${y0}" x2="${x0+W}" y2="${y0+H}" ${D}/>`+T(x0+W/2+10,y0+H/2-10,lab('diagonal'),'start'):''));
+  }
+  if(kind=='segitiga'){
+    let a=num(o.alas),t=num(o.tinggi);if(isNaN(a)||isNaN(t)){a=4;t=3;}
+    const s=Math.min(280/a,170/t),W=a*s,H=t*s,x0=50,y0=24+H,ax=x0+W*.35;
+    return sv(430,y0+38,`<path d="M${x0},${y0} L${x0+W},${y0} L${ax},${y0-H} Z" ${F}/><line x1="${ax}" y1="${y0-H}" x2="${ax}" y2="${y0}" ${D}/><path d="M${ax},${y0-12}h12v12" fill="none" stroke="#c0563b"/>`
+      +T(x0+W/2,y0+24,lab('alas'))+T(ax+8,y0-H/2,lab('tinggi'),'start'));
+  }
+  if(kind=='trapesium'){
+    let a=num(o.a),b=num(o.b),t=num(o.t);if(isNaN(a)||isNaN(b)||isNaN(t)){a=3;b=5;t=2;}
+    const s=Math.min(300/Math.max(a,b),150/t),A=a*s,B=b*s,H=t*s,x0=50,y0=24,off=(B-A)/2;
+    return sv(430,y0+H+40,`<path d="M${x0+off},${y0} L${x0+off+A},${y0} L${x0+B},${y0+H} L${x0},${y0+H} Z" ${F}/><line x1="${x0+off}" y1="${y0}" x2="${x0+off}" y2="${y0+H}" ${D}/>`
+      +T(x0+off+A/2,y0-7,lab('a'))+T(x0+B/2,y0+H+24,lab('b'))+T(x0+off+8,y0+H/2+5,lab('t'),'start'));
+  }
+  if(kind=='lingkaran'){
+    const cx=140,cy=125,r=95,sd=num(o.sudut);let b=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#556b2f" stroke-width="2.5"/>`;
+    if(!isNaN(sd)){const th=sd*Math.PI/180;b+=`<path d="M${cx},${cy} L${cx+r},${cy} A${r},${r} 0 ${sd>180?1:0} 1 ${cx+r*Math.cos(th)},${cy+r*Math.sin(th)} Z" ${F}/>`+T(cx+34*Math.cos(th/2)+8,cy+34*Math.sin(th/2)+5,sd+'°');}
+    b+=`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#556b2f"/>`;
+    if(has('d'))b+=`<line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#c0563b" stroke-width="2"/>`+T(cx,cy+r+22,'d = '+lab('d'));
+    else b+=`<line x1="${cx}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#c0563b" stroke-width="2"/>`+T(cx+r/2,cy-8,'r = '+lab('r'));
+    return sv(430,260,b);
+  }
+  return '';
+}
+function viz1(line){
+  const f=line.split('|').map(x=>x.trim()),kind=(f[0]||'').toLowerCase(),title=f[1]||'',data=f[2]||'',unit=f[3]||'',lg=f[4]||'';let body='';
+  if(kind=='tabel')body=vzTable(data);
+  else if(kind=='bar')body=vzChart('bar',data,unit,lg);
+  else if(kind=='garis'||kind=='line')body=vzChart('line',data,unit,lg);
+  else if(kind=='pie')body=vzPie(data);
+  else if(['siku','persegipanjang','lingkaran','segitiga','trapesium'].includes(kind))body=vzGeo(kind,data);
+  else return '';
+  return `<figure class="vz">${title?`<figcaption>${esc(title)}</figcaption>`:''}${body}</figure>`;
+}
+const vizAll=v=>String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>{try{return viz1(x);}catch(e){return '';}}).join('');
+
+/* ================= MATERI (Seluruh rumus matematika berbasis LaTeX) ================= */
+const MATERI={
+'Penalaran Deduktif':{
+  t:`<h3>Penalaran Deduktif</h3><p>Menarik kesimpulan yang <b>pasti valid</b> berdasarkan premis-premis yang diberikan.</p><div class="formula">Silogisme: Jika $p \\to q$ dan $q \\to r$, maka $p \\to r$.<br>Kontraposisi: $(p \\to q) \\equiv (\\neg q \\to \\neg p)$.<br>Konvers $(q \\to p)$ dan invers $(\\neg p \\to \\neg q)$ <b>tidak ekuivalen</b> dengan $p \\to q$.</div><p><b>Strategi:</b> ubah pernyataan bersyarat menjadi bentuk implikasi matematis, gunakan kontraposisi untuk menyangkal akibat, dan pastikan kesimpulan tidak melampaui premis.</p>`,
+  c:[
+    ['Semua atlet itu disiplin ($A \\subseteq D$). Sebagian orang disiplin adalah pengusaha ($D \\cap P \\neq \\emptyset$). Apakah pasti ada atlet yang pengusaha ($A \\cap P \\neq \\emptyset$)?','Tidak pasti. Himpunan $A$ berada di dalam $D$, tetapi irisan $D$ dan $P$ dapat berada di luar $A$, sehingga bisa saja $A \\cap P = \\emptyset$.']
+  ]
+},
+'Penalaran Induktif':{
+  t:`<h3>Penalaran Induktif</h3><p>Menemukan pola atau aturan umum dari barisan bilangan maupun data berulang.</p><div class="formula">Barisan aritmetika: $U_n = U_1 + (n - 1)b$, dengan beda tetap $b = U_n - U_{n-1}$.<br>Barisan geometri: $U_n = U_1 \\cdot r^{n-1}$, dengan rasio tetap $r = \\dfrac{U_n}{U_{n-1}}$.<br>Pola selisih bertingkat: amati selisih tingkat $1$, tingkat $2$, dan seterusnya.</div><p><b>Strategi:</b> hitung selisih dan rasio antar suku berurutan, lalu periksa pola bertingkat atau barisan berselang-seling.</p>`,
+  c:[
+    ['Lanjutkan pola barisan berikut: $4, 7, 12, 19, 28, \\dots$','Selisih antar suku adalah $3, 5, 7, 9$ (bertambah $2$ setiap langkah). Selisih berikutnya adalah $9 + 2 = 11$, sehingga suku selanjutnya adalah $28 + 11 = 39$.']
+  ]
+},
+'Penalaran Kuantitatif':{
+  t:`<h3>Penalaran Kuantitatif</h3><p>Menyelesaikan masalah kuantitatif berbasis bilangan, perbandingan, proporsi, laju, dan persentase.</p><div class="formula">Jika perbandingan $A : B = m : n$ dan jumlah $A + B = T$, maka:<br>$$A = \\frac{m}{m + n} \\cdot T \\quad \\text{dan} \\quad B = \\frac{n}{m + n} \\cdot T$$</div><p><b>Strategi:</b> tetapkan variabel secara jelas, susun persamaan atau pertidaksamaan dari kalimat soal, dan hitung nilai yang diminta secara efisien.</p>`,
+  c:[
+    ['Umur Ali dua kali umur Budi ($A = 2B$). Lima tahun lagi jumlah umur mereka adalah $40$ tahun. Berapa umur Ali sekarang?','Lima tahun lagi: $(A + 5) + (B + 5) = 40 \\Rightarrow (2B + 5) + (B + 5) = 40 \\Rightarrow 3B + 10 = 40 \\Rightarrow 3B = 30 \\Rightarrow B = 10$. Maka umur Ali sekarang adalah $A = 2 \\times 10 = 20$ tahun.']
+  ]
+},
+'Aljabar & Fungsi':{
+  t:`<h3>Aljabar & Fungsi</h3><div class="formula">Fungsi kuadrat $f(x) = ax^2 + bx + c$ ($a \\neq 0$):<br>Absis titik puncak: $x_p = -\\dfrac{b}{2a}$, nilai ekstrem: $y_p = f(x_p) = c - \\dfrac{b^2}{4a}$.<br>Diskriminan persamaan kuadrat: $D = b^2 - 4ac$.</div><p><b>Strategi:</b> gunakan substitusi, pemfaktoran, identitas aljabar seperti $(x+y)^2 = x^2 + 2xy + y^2$, serta sifat simetri fungsi.</p>`,
+  c:[
+    ['Nilai minimum fungsi $f(x) = x^2 - 4x + 3$ adalah ...','$x_p = -\\dfrac{-4}{2(1)} = 2$. Substitusikan $x = 2$: $f(2) = (2)^2 - 4(2) + 3 = 4 - 8 + 3 = -1$.']
+  ]
+},
+'Geometri':{
+  t:`<h3>Geometri</h3><div class="formula">Lingkaran: $L = \\pi r^2$, $K = 2\\pi r$, luas juring dengan sudut pusat $\\alpha^\\circ$: $L_{\\text{juring}} = \\dfrac{\\alpha}{360^\\circ}\\pi r^2$.<br>Segitiga: $L = \\dfrac{1}{2} a \\cdot t$. Teorema Pythagoras (segitiga siku-siku): $a^2 + b^2 = c^2$.</div><p><b>Strategi:</b> buat sketsa bangun, tandai ukuran yang diketahui, lalu hubungkan unsur-unsur geometri melalui sudut, kesebangunan, atau Pythagoras.</p>`,
+  c:[
+    ['Luas juring lingkaran berjari-jari $r = 7\\text{ cm}$ dengan sudut pusat $90^\\circ$ adalah ...','$L_{\\text{juring}} = \\dfrac{90^\\circ}{360^\\circ} \\cdot \\pi \\cdot 7^2 = \\dfrac{1}{4} \\cdot 49\\pi = \\dfrac{49\\pi}{4}\\text{ cm}^2$.']
+  ]
+},
+'Kecukupan Data':{
+  t:`<h3>Kecukupan Data</h3><p>Tentukan apakah informasi pada pernyataan (1) dan (2) <b>cukup</b> untuk menjawab pertanyaan secara tunggal/pasti.</p><div class="formula">Opsi baku: $A$ ((1) saja cukup), $B$ ((2) saja cukup), $C$ (bersama cukup, satu saja tidak), $D$ (masing-masing cukup), $E$ (tidak cukup).</div><p><b>Strategi:</b> uji pernyataan (1) secara mandiri, lalu pernyataan (2) secara mandiri, dan terakhir gabungkan keduanya bila masing-masing belum cukup.</p>`,
+  c:[
+    ['Berapakah nilai $x$?<br>(1) $x + y = 7$<br>(2) $x - y = 1$','Pernyataan (1) saja memiliki tak hingga pasangan $(x,y)$, dan pernyataan (2) saja juga demikian. Jika kedua persamaan dijumlahkan: $(x + y) + (x - y) = 7 + 1 \\Rightarrow 2x = 8 \\Rightarrow x = 4$. Jawaban: $C$.']
+  ]
+},
+'Kuantitas P vs Q':{
+  t:`<h3>Hubungan Kuantitas $P$ dan $Q$</h3><div class="formula">Pilihan hubungan: $A$ ($P > Q$), $B$ ($P < Q$), $C$ ($P = Q$), $D$ (hubungan $P$ dan $Q$ tidak dapat ditentukan).</div><p><b>Strategi:</b> bandingkan ekspresi $P$ dan $Q$ dengan menguji beberapa nilai domain yang sah (bilangan positif, negatif, nol, atau pecahan). Jika arah ketidaksamaan berubah, pilih $D$.</p>`,
+  c:[
+    ['Diketahui $x \\in \\mathbb{R}$. Bandingkan $P = x^2$ dan $Q = x$.','Untuk $x = 2$: $P = 4 > 2 = Q$. Untuk $x = 0{,}5$: $P = 0{,}25 < 0{,}5 = Q$. Karena urutan berubah, jawabannya adalah $D$.']
+  ]
+},
+'Pemodelan Kontekstual':{
+  t:`<h3>Pemodelan Kontekstual</h3><p>Menerjemahkan situasi sehari-hari ke dalam model persamaan atau pertidaksamaan matematika.</p><div class="formula">Bentuk umum linear: $y = mx + c$ atau pertidaksamaan batas atas/bawah seperti $ax + by \\le M$.</div><p><b>Strategi:</b> definisikan variabel beserta satuannya, perhatikan kata kunci batas ("paling banyak" $\\le$, "sedikitnya" $\\ge$), lalu bulatkan sesuai konteks soal.</p>`,
+  c:[
+    ['Tarif parkir Rp3.000 untuk jam pertama dan Rp2.000 untuk tiap jam berikutnya. Dengan dana Rp15.000, berapa jam paling lama parkir dapat dilakukan?','Misalkan lama parkir $n$ jam ($n \\ge 1$): $3.000 + 2.000(n - 1) \\le 15.000 \\Rightarrow 2.000(n - 1) \\le 12.000 \\Rightarrow n - 1 \\le 6 \\Rightarrow n \\le 7$. Jadi maksimal $7$ jam.']
+  ]
+},
+'Interpretasi Data/Grafik':{
+  t:`<h3>Interpretasi Data / Grafik</h3><div class="formula">Persentase perubahan $= \\dfrac{\\text{Nilai Akhir} - \\text{Nilai Awal}}{\\text{Nilai Awal}} \\times 100\\%$.<br>Rata-rata (mean) $= \\bar{x} = \\dfrac{\\sum_{i=1}^{n} x_i}{n}$.</div><p><b>Strategi:</b> perhatikan judul, label sumbu, dan satuan pada grafik atau tabel sebelum menghitung selisih, persentase, maupun rata-rata.</p>`,
+  c:[
+    ['Perhatikan diagram batang berikut. Berapa persen kenaikan penjualan dari Januari ke Maret?','Dari grafik: $\\text{Januari} = 80$ dan $\\text{Maret} = 100$. Persentase kenaikan $= \\dfrac{100 - 80}{80} \\times 100\\% = \\dfrac{20}{80} \\times 100\\% = 25\\%$.','bar | Penjualan per Bulan | Jan=80; Feb=85; Mar=100 | unit'],
+    ['Tabel menunjukkan nilai ulangan $4$ siswa. Berapa nilai rata-rata ($\bar{x}$)?','$\bar{x} = \\dfrac{70 + 80 + 90 + 80}{4} = \\dfrac{320}{4} = 80$.','tabel | Nilai Ulangan | Siswa,A,B,C,D; Nilai,70,80,90,80']
+  ]
+},
+'Geometri Terapan':{
+  t:`<h3>Geometri Terapan</h3><div class="formula">Teorema Pythagoras: $c = \\sqrt{a^2 + b^2}$.<br>Luas trapesium dengan sisi sejajar $a$ dan $b$ serta tinggi $t$: $L = \\dfrac{1}{2}(a + b)t$.</div><p><b>Strategi:</b> uraikan bangun gabungan menjadi segitiga siku-siku, persegi panjang, atau trapesium, lalu gunakan hubungan sisi dan luas yang sesuai.</p>`,
+  c:[
+    ['Tangga sepanjang $5\\text{ m}$ disandarkan ke dinding dengan jarak kaki tangga ke dinding $3\\text{ m}$. Berapa tinggi ujung tangga dari lantai?','$t = \\sqrt{5^2 - 3^2} = \\sqrt{25 - 9} = \\sqrt{16} = 4\\text{ m}$.','siku | Tangga bersandar | alas=3 m; tinggi=? ; miring=5 m'],
+    ['Lantai ruangan berbentuk persegi panjang berukuran $8\\text{ m} \\times 6\\text{ m}$. Berapa panjang diagonal lantai?','$d = \\sqrt{8^2 + 6^2} = \\sqrt{64 + 36} = \\sqrt{100} = 10\\text{ m}$.','persegipanjang | Lantai ruangan | p=8 m; l=6 m; diagonal=?'],
+    ['Berapa luas trapesium pada gambar berikut?','$L = \\dfrac{(6 + 10) \\times 4}{2} = \\dfrac{16 \\times 4}{2} = 32\\text{ cm}^2$.','trapesium | Trapesium | a=6 cm; b=10 cm; t=4 cm']
+  ]
+}
+};
+const contohBank=q=>`<div class="card"><div class="qtext">${q.Soal}</div>${vizAll(q.Visual)}${q.Tipe==='TB'?'<ol>'+q.Opsi.map(o=>`<li>${o}</li>`).join('')+'</ol>':(q.Tipe==='ISIAN'?'':opsList(q).map((o,i)=>`<div style="margin:3px 0"><b>${'ABCDE'[i]}.</b> ${o}</div>`).join(''))}<details><summary><b>Lihat jawaban & pembahasan</b></summary><div class="fb info"><b>Kunci: ${kunciLatex(q)}</b><div>${q.Pembahasan||''}</div></div></details></div>`;
+function loadMateri(){
+  $$('.door').forEach(d=>d.classList.toggle('on',d.dataset.s===$('#m-sub').value));
+  const t=$('#m-top').value,key=findKey(MATERI,t),m=key?MATERI[key]:null;
+  if(!t){$('#m-teori').innerHTML='<p style="color:var(--mu)">Pilih subtes dan topik terlebih dahulu untuk menampilkan materi.</p>';$('#m-contoh').innerHTML='';$('#g-box').hidden=true;return;}
+  if(m){
+    $('#m-teori').innerHTML=m.t;
+    $('#m-contoh').innerHTML=m.c.map(c=>`<div class="card"><div class="qtext">${c[0]}</div>${vizAll(c[2])}<details><summary><b>Lihat pembahasan</b></summary><div class="fb info">${c[1]}</div></details></div>`).join('');
+  }else{
+    $('#m-teori').innerHTML=`<h3>${esc(t)}</h3><p style="color:var(--mu)">Ringkasan teori untuk topik ini belum ditambahkan. Lihat tab <b>Contoh Soal & Pembahasan</b> untuk soal dari bank soal, atau kerjakan lewat menu Latihan.</p>`;
+    $('#m-contoh').innerHTML='<div class="card">Memuat contoh soal…</div>';
+    gs('getSoal',$('#m-sub').value,t,'',5,'full').then(L=>{if($('#m-top').value!==t)return;$('#m-contoh').innerHTML=L.length?L.map(contohBank).join(''):'<div class="card">Belum ada soal pada topik ini di bank soal.</div>';mj($('#m-contoh'));}).catch(err);
+  }
+  $('#g-box').hidden=true;mj([$('#m-teori'),$('#m-contoh')]);
+}
+
+/* ---- Generator soal acak (semua ekspresi matematika dalam format LaTeX) ---- */
+function mkPG(soal,benar,salah,pemb,topik){
+  const all=shuf([benar,...salah.slice(0,4)]);
+  return{Tipe:'PG',Topik:topik,Soal:soal,Opsi:all,Kunci:'ABCDE'[all.indexOf(benar)],Pembahasan:pemb};
+}
+function near(v,d){
+  const s=new Set();
+  while(s.size<4){const x=v+rnd(-3,3)*d;if(x!==v&&x>0)s.add(x);}
+  return[...s];
+}
+const GEN={
+'Penalaran Deduktif':l=>{
+  const[p,q]=pick([
+    ['hujan deras ($p$)','jalan banjir ($q$)'],
+    ['lampu merah menyala ($p$)','kendaraan berhenti ($q$)'],
+    ['siswa lulus ujian ($p$)','siswa mendapat sertifikat ($q$)'],
+    ['harga BBM naik ($p$)','ongkos angkutan naik ($q$)']
+  ]);
+  if(rnd(0,1))return mkPG(
+    `Jika ${p}, maka ${q}. Diketahui tidak benar bahwa ${q}. Kesimpulan yang valid adalah ...`,
+    `Tidak benar bahwa ${p}`,
+    [`Benar bahwa ${p}`,`Benar bahwa ${q}`,'Tidak ada kesimpulan yang dapat ditarik',`Benar bahwa ${p} \\text{ dan } ${q}`],
+    'Aturan modus tollens: $(p \\to q) \\land \\neg q \\Rightarrow \\neg p$.','Penalaran Deduktif'
+  );
+  return mkPG(
+    `Jika ${p}, maka ${q}. Diketahui bahwa ${p}. Kesimpulan yang valid adalah ...`,
+    `Benar bahwa ${q}`,
+    [`Tidak benar bahwa ${q}`,`Tidak benar bahwa ${p}`,'Tidak ada kesimpulan yang dapat ditarik',`Tidak benar bahwa ${p} \\text{ atau } ${q}`],
+    'Aturan modus ponens: $(p \\to q) \\land p \\Rightarrow q$.','Penalaran Deduktif'
+  );
+},
+'Penalaran Induktif':l=>{
+  const s=rnd(1,9),d=rnd(1,3),c=rnd(1,2)*K(l);const t=[s];
+  for(let i=0;i<5;i++)t.push(t[i]+d+i*c);
+  const df=t.slice(1).map((x,i)=>x-t[i]);
+  return mkPG(
+    `Perhatikan pola barisan: $${t.slice(0,5).join(', ')}, \\dots$ Bilangan berikutnya adalah ...`,
+    `$${t[5]}$`,
+    near(t[5],c).map(x=>`$${x}$`),
+    `Selisih bertingkat: $${df.join(', ')}$ (bertambah $${c}$). Suku berikutnya $= ${t[4]} + ${df[4]} = ${t[5]}$.`,
+    'Penalaran Induktif'
+  );
+},
+'Penalaran Kuantitatif':l=>{
+  const m=rnd(2,5),n=rnd(2,5),u=rnd(3,9)*K(l),T=(m+n)*u;
+  return{
+    Tipe:'ISIAN',Topik:'Penalaran Kuantitatif',
+    Soal:`Perbandingan banyak kelereng Ani dan Budi adalah $${m} : ${n}$. Jika jumlah kelereng keduanya $${T}$ butir, banyak kelereng Ani adalah ...`,
+    Opsi:[],Kunci:String(m*u),
+    Pembahasan:`$\\text{Kelereng Ani} = \\dfrac{${m}}{${m}+${n}} \\times ${T} = ${m*u}$.`
+  };
+},
+'Aljabar & Fungsi':l=>{
+  const a=rnd(2,6),b=rnd(-5,5),c=rnd(1,6)*K(l),d=rnd(-4,0);
+  const bStr=b<0?` - ${Math.abs(b)}`:` + ${b}`;
+  const dStr=d<0?`(${d})`:`${d}`;
+  const valC=a*c+b, valD=a*d+b;
+  return{
+    Tipe:'ISIAN',Topik:'Aljabar & Fungsi',
+    Soal:`Jika $f(x) = ${a}x${bStr}$, nilai dari $f(${c}) + f(${dStr})$ adalah ...`,
+    Opsi:[],Kunci:String(valC+valD),
+    Pembahasan:`$f(${c}) = ${a}(${c})${bStr} = ${valC}$ dan $f(${dStr}) = ${a}${dStr}${bStr} = ${valD}$, sehingga jumlahnya $${valC} + (${valD}) = ${valC+valD}$.`
+  };
+},
+'Geometri':l=>{
+  const w=rnd(3,6)+2*K(l),r=rnd(2,3),p=r*w,L=p*w,Kel=2*(p+w);
+  return mkPG(
+    `Keliling suatu persegi panjang adalah $${Kel}\\text{ cm}$ dan panjangnya $${r}$ kali lebarnya ($p = ${r}l$). Luasnya adalah ... $\\text{cm}^2$`,
+    `$${L}$`,
+    near(L,w).map(x=>`$${x}$`),
+    `$2(${r}l + l) = ${Kel} \\Rightarrow ${2*(r+1)}l = ${Kel} \\Rightarrow l = ${w}\\text{ cm}$ dan $p = ${p}\\text{ cm}$. Luas $= ${p} \\times ${w} = ${L}\\text{ cm}^2$.`,
+    'Geometri'
+  );
+},
+'Kecukupan Data':l=>{
+  const v=rnd(1,3);
+  if(v==1){
+    const x=rnd(2,9),y=rnd(1,x-1);
+    return{Tipe:'KD',Topik:'Kecukupan Data',Soal:`Berapakah nilai $x$?<br>(1) $x + y = ${x+y}$<br>(2) $x - y = ${x-y}$`,Opsi:[],Kunci:'C',Pembahasan:'Masing-masing satu persamaan dengan dua variabel tidak cukup. Jika kedua persamaan dijumlahkan, diperoleh $2x = '+(2*x)+' \\Rightarrow x = '+x+'$ (cukup).'};
+  }
+  if(v==2){
+    const a=rnd(2,5),x=rnd(2,9);
+    return{Tipe:'KD',Topik:'Kecukupan Data',Soal:`Berapakah nilai $x$?<br>(1) $${a}x = ${a*x}$<br>(2) $y = ${rnd(1,9)}$`,Opsi:[],Kunci:'A',Pembahasan:`Pernyataan (1) saja langsung memberikan $x = ${x}$. Pernyataan (2) tidak memuat $x$.`};
+  }
+  return{Tipe:'KD',Topik:'Kecukupan Data',Soal:'Bilangan bulat positif $n$. Apakah $n$ bilangan genap?<br>(1) $n$ habis dibagi $4$<br>(2) $n^2$ bilangan ganjil',Opsi:[],Kunci:'D',Pembahasan:'Pernyataan (1) saja cukup ($n = 4k \\Rightarrow$ genap). Pernyataan (2) saja juga cukup ($n^2$ ganjil $\\Rightarrow n$ ganjil, jawaban pasti "tidak").'};
+},
+'Kuantitas P vs Q':l=>{
+  const a=pick([10,20,25,40,50]),N=pick([40,80,100,200]),P=a*N/100;let b,M;
+  if(rnd(0,2)==0){M=100;b=P;}else{b=pick([10,20,25,30,40,60]);M=pick([50,80,100,150,200]);}
+  const Q=b*M/100,k=P>Q?'A':P<Q?'B':'C';
+  return{
+    Tipe:'PQ',Topik:'Kuantitas P vs Q',
+    Soal:`$P = ${a}\\%$ dari $${N}$<br>$Q = ${b}\\%$ dari $${M}$`,
+    Opsi:[],Kunci:k,
+    Pembahasan:`$P = \\dfrac{${a}}{100} \\times ${N} = ${P}$ dan $Q = \\dfrac{${b}}{100} \\times ${M} = ${Q}$. Jadi ${k=='A'?'$P > Q$':k=='B'?'$P < Q$':'$P = Q$'}.`
+  };
+},
+'Pemodelan Kontekstual':l=>{
+  const a=pick([5000,8000,10000]),b=pick([2000,3000,4000]),k=rnd(5,12)+K(l),M=a+b*k+rnd(0,b-500);
+  return{
+    Tipe:'ISIAN',Topik:'Pemodelan Kontekstual',
+    Soal:`Tarif ojek Rp${a} ditambah Rp${b} per km. Dengan uang Rp${M}, jarak terjauh $k$ (bilangan bulat km) yang dapat ditempuh adalah ...`,
+    Opsi:[],Kunci:String(k),
+    Pembahasan:`$${a} + ${b}k \\le ${M} \\Rightarrow k \\le ${((M-a)/b).toFixed(2)}$, sehingga nilai bulat terbesar adalah $k = ${k}$.`
+  };
+},
+'Interpretasi Data/Grafik':l=>{
+  const T='Interpretasi Data/Grafik',v=pick(['a','b','c']);
+  if(v=='a'){
+    const v0=pick([40,80,200]),pc=pick([10,20,25,50]),v1=v0*(1+pc/100),mid=rnd(v0-10,v1+10);
+    return{Tipe:'ISIAN',Topik:T,Soal:'Perhatikan diagram batang penjualan (unit) berikut. Persentase kenaikan penjualan dari Januari ke Maret adalah ... $\\%$',Visual:`bar | Penjualan per Bulan | Jan=${v0}; Feb=${mid}; Mar=${v1} | unit`,Opsi:[],Kunci:String(pc),Pembahasan:`$\\dfrac{${v1} - ${v0}}{${v0}} \\times 100\\% = ${pc}\\%$.`};
+  }
+  if(v=='b'){
+    const b0=rnd(20,50)+10*K(l),d=[rnd(-8,10),rnd(-8,10),rnd(-8,10)],x=[b0,b0+d[0],b0+d[1],b0+d[2]],sm=x.reduce((p,q)=>p+q,0);x[3]+=(4-sm%4)%4;const tot=x.reduce((p,q)=>p+q,0);
+    return{Tipe:'ISIAN',Topik:T,Soal:'Tabel berikut menunjukkan banyak pengunjung perpustakaan selama $4$ hari. Rata-rata pengunjung per hari adalah ...',Visual:`tabel | Pengunjung Perpustakaan | Hari,Senin,Selasa,Rabu,Kamis; Pengunjung,${x.join(',')}`,Opsi:[],Kunci:String(tot/4),Pembahasan:`$\\bar{x} = \\dfrac{${x.join(' + ')}}{4} = ${tot/4}$.`};
+  }
+  const bl=['Jan','Feb','Mar','Apr','Mei'],x=bl.map(()=>rnd(20,60)+10*K(l)),mx=Math.max(...x),mn=Math.min(...x);
+  return{Tipe:'ISIAN',Topik:T,Soal:'Diagram garis berikut menunjukkan produksi (ton) selama $5$ bulan. Selisih produksi tertinggi dan terendah adalah ... ton',Visual:`garis | Produksi per Bulan | ${bl.map((m,i)=>m+'='+x[i]).join('; ')} | ton`,Opsi:[],Kunci:String(mx-mn),Pembahasan:`Nilai tertinggi $= ${mx}$ dan nilai terendah $= ${mn}$, sehingga selisihnya $${mx} - ${mn} = ${mx-mn}$.`};
+},
+'Geometri Terapan':l=>{
+  const T='Geometri Terapan',v=pick(['a','b','c','d']),m=rnd(1,K(l)+1),[a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10]]);
+  if(v=='a')return{Tipe:'ISIAN',Topik:T,Soal:`Perhatikan gambar. Tangga $${c*m}\\text{ m}$ disandarkan ke dinding; kaki tangga berjarak $${b*m}\\text{ m}$ dari dinding. Tinggi ujung tangga dari lantai (m) adalah ...`,Visual:`siku | Tangga bersandar | alas=${b*m} m; tinggi=? ; miring=${c*m} m`,Opsi:[],Kunci:String(a*m),Pembahasan:`$t = \\sqrt{(${c*m})^2 - (${b*m})^2} = ${a*m}\\text{ m}$.`};
+  if(v=='b')return{Tipe:'ISIAN',Topik:T,Soal:`Lantai ruangan berbentuk persegi panjang berukuran $${b*m}\\text{ m} \\times ${a*m}\\text{ m}$. Panjang diagonal lantai (m) adalah ...`,Visual:`persegipanjang | Lantai ruangan | p=${b*m} m; l=${a*m} m; diagonal=?`,Opsi:[],Kunci:String(c*m),Pembahasan:`$d = \\sqrt{(${b*m})^2 + (${a*m})^2} = ${c*m}\\text{ m}$.`};
+  if(v=='c'){
+    const r=pick([7,14]),sd=pick([90,180,270]),L=r*r*22/7*sd/360;
+    return{Tipe:'ISIAN',Topik:T,Soal:`Perhatikan lingkaran berikut ($\\pi = \\dfrac{22}{7}$). Luas juring dengan sudut pusat $${sd}^\\circ$ adalah ... $\\text{cm}^2$`,Visual:`lingkaran | Juring lingkaran | r=${r} cm; sudut=${sd}`,Opsi:[],Kunci:String(L),Pembahasan:`$L = \\dfrac{${sd}^\\circ}{360^\\circ} \\times \\dfrac{22}{7} \\times ${r}^2 = ${L}\\text{ cm}^2$.`};
+  }
+  const ta=rnd(4,9)+K(l),tb=ta+rnd(2,6),th=2*rnd(2,4),Lt=(ta+tb)*th/2;
+  return{Tipe:'ISIAN',Topik:T,Soal:'Perhatikan gambar trapesium berikut. Luas trapesium tersebut adalah ... $\\text{cm}^2$',Visual:`trapesium | Trapesium | a=${ta} cm; b=${tb} cm; t=${th} cm`,Opsi:[],Kunci:String(Lt),Pembahasan:`$L = \\dfrac{(${ta} + ${tb}) \\times ${th}}{2} = ${Lt}\\text{ cm}^2$.`};
+}
+};
+let GQ=null,GP=false;
+function genShow(){$('#g-box').hidden=false;$('#g-fb').innerHTML='';renderQ(GQ,$('#g-q'),'g');}
+async function genLocal(){
+  const t=$('#m-top').value;if(!t)return toast('Pilih subtes dan topik terlebih dahulu');
+  const key=findKey(GEN,t);
+  if(key){GQ=GEN[key]($('#g-lv').value);genShow();return;}
+  try{const L=await gs('getSoal',$('#m-sub').value,t,'',1,'full');if(!L.length)return toast('Belum ada soal pada topik ini di bank soal');GQ=L[0];genShow();}catch(e){err(e);}
+}
+function genCek(){
+  const a=getAns(GQ,'g');if(!a)return toast('Jawab dulu');
+  const f=gradeLocal(GQ,a);
+  $('#g-fb').innerHTML=fbHtml(f,kunciLatex(GQ),'');
+  mj($('#g-fb'));
+}
+function genPemb(){
+  $('#g-fb').innerHTML=`<div class="fb info"><b>Kunci: ${kunciLatex(GQ)}</b><div>${GQ.Pembahasan||''}</div></div>`;
+  mj($('#g-fb'));
+}
+
+/* ================= SLIDE ================= */
+const MODUL_NAMA={PU:'Modul TPS - Penalaran Umum',PK:'Modul TPS - Pengetahuan Kuantitatif',PM:'Modul Penalaran Matematika'};
+let SL=[],si=0,st=0;
+async function slideStart(){
+  const sub=$('#s-sub').value;let top=$('#s-top').value;
+  const src=$('#s-src').value;
+  if(!sub)return toast(src==='modul'?'Pilih subtes untuk menentukan modul (PU, PK, atau PM)':'Pilih subtes terlebih dahulu');
+  if(src!=='modul'&&!top)return toast('Pilih topik terlebih dahulu');
+  if(top==='*')top='';
+  try{
+    if(src==='modul')SL=await gs('getSoalModul',sub);
+    else if(src=='bank')SL=await gs('getSoal',sub,top,'',30,'full');
+    else{
+      const cand=(top?[top]:TOPIK[sub]).filter(t=>findKey(GEN,t));
+      if(!cand.length)return toast('Generator otomatis belum tersedia untuk topik ini. Pilih sumber "Bank soal".');
+      SL=Array.from({length:8},()=>GEN[findKey(GEN,pick(cand))]($('#s-lv').value));
+    }
+  }catch(e){return err(e);}
+  if(!SL.length)return toast(src==='modul'?'Sheet "'+MODUL_NAMA[sub]+'" masih kosong. Isi soal modul terlebih dahulu.':'Tidak ada soal untuk pilihan ini');
+  INK={};inkIdx=null;si=0;st=0;$('#stage').hidden=false;
+  $('#sl-jump').innerHTML=SL.map((_,i)=>`<option value="${i}">${SL[i].No!==undefined?'No. '+SL[i].No:'Slide '+(i+1)}</option>`).join('');slideRender();
+}
+function slideRender(){
+  if(typeof SLWB!=='undefined'&&SLWB){if(inkIdx!==null)INK[inkIdx]=SLWB.strokes.slice();SLWB.load(INK[si]||[]);inkIdx=si;}
+  const q=SL[si];$('#sl-jump').value=si;
+  let h=`<div class="sl-meta"><b>${TIPE_NAMA[q.Tipe]||q.Tipe}</b> · ${q.Topik||''} · ${q.No!==undefined?'No. '+q.No+' · ':''}Slide ${si+1}/${SL.length}</div><div>${q.Soal}</div>${vizAll(q.Visual)}`;
+  if(q.Tipe=='TB')h+='<ol>'+q.Opsi.map(o=>`<li>${o} <i>(Benar / Salah)</i></li>`).join('')+'</ol>';
+  else if(q.Tipe=='ISIAN')h+='<p><i>Jawaban berupa isian singkat.</i></p>';
+  else if(!opsList(q).length)h+='<p><i>(Opsi belum terbaca – periksa kolom Opsi / Opsi A–E di sheet Bank_Soal)</i></p>';
+  else h+=opsList(q).map((o,i)=>`<div style="margin:6px 0"><b>${'ABCDE'[i]}.</b> ${o}</div>`).join('');
+  if(st>=1)h+=`<div class="sl-ans">✔ Jawaban: <b>${kunciLatex(q)}</b></div>`;
+  if(st>=2)h+=`<div class="fb info" style="font-size:.9em"><b>Pembahasan:</b> ${q.Pembahasan||''}</div>`;
+  $('#sl-body').innerHTML=h;mj($('#sl-body'));
+  $('#sl-rev').textContent=['Tampilkan Jawaban ▸','Tampilkan Pembahasan ▸','Slide Berikutnya ▸'][st];
+}
+function slideReveal(){if(st<2){st++;slideRender();}else slideGo(1);}
+function slideGo(d){const n=si+d;if(n<0||n>=SL.length)return;si=n;st=0;slideRender();}
+function slideFS(){const s=$('#stage');document.fullscreenElement?document.exitFullscreen():s.requestFullscreen();}
+document.addEventListener('keydown',e=>{if($('#v-slide').hidden||$('#stage').hidden||/INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key=='ArrowRight'||e.key==' '){e.preventDefault();slideReveal();}if(e.key=='ArrowLeft')slideGo(-1);});
+
+/* ================= LATIHAN ================= */
+let LT=[],LR={};
+async function latStart(){
+  if(!$('#l-kelas').value||!$('#l-nama').value)return toast('Pilih kelas dan nama terlebih dahulu');
+  const lsub=$('#l-sub').value;let ltop=$('#l-top').value;
+  if(!lsub)return toast('Pilih subtes terlebih dahulu');if(!ltop)return toast('Pilih topik terlebih dahulu');if(ltop==='*')ltop='';
+  try{LT=await gs('getSoal',lsub,ltop,$('#l-tipe').value,+$('#l-n').value||10,'latihan');}catch(e){return err(e);}
+  LR={};$('#l-sum').hidden=true;
+  if(!LT.length){$('#l-list').innerHTML='';return toast('Tidak ada soal untuk pilihan ini');}
+  $('#l-list').innerHTML=LT.map((q,i)=>`<div class="card"><small>${i+1}/${LT.length} · ${q.Topik} · ${TIPE_NAMA[q.Tipe]||q.Tipe} · ${q.Level}</small><div id="lh${i}"></div><div class="row"><button class="btn" onclick="latCek(${i})">Periksa</button></div><div id="lf${i}"></div></div>`).join('')+'<div class="row"><button class="btn" onclick="latFinish()">Selesai & Simpan Hasil</button></div>';
+  LT.forEach((q,i)=>renderQ(q,$('#lh'+i),'l'+i));
+}
+async function latCek(i,silent){
+  const q=LT[i],a=getAns(q,'l'+i);if(!a&&!silent)return toast('Jawab dulu');
+  try{
+    const r=await gs('cekJawaban',q.ID,a);
+    LR[i]={frac:r.frac,topik:q.Topik};
+    const kDisp=q.Tipe==='TB'?q.Kunci.split(',').map((x,idx)=>`Pernyataan ${idx+1}: $\\text{${x.trim()==='B'?'Benar':'Salah'}}$`).join(' · '):`$\\text{${String(r.kunci).trim()}}$`;
+    $('#lf'+i).innerHTML=fbHtml(r.frac,kDisp,r.pembahasan);
+    mj($('#lf'+i));
+  }catch(e){err(e);}
+}
+async function latFinish(){
+  await Promise.all(LT.map((q,i)=>LR[i]?0:latCek(i,true)));
+  const per={};let benar=0;
+  LT.forEach((q,i)=>{const r=LR[i]||{frac:0};per[q.Topik]=per[q.Topik]||{b:0,t:0};per[q.Topik].t++;if(r.frac==1){per[q.Topik].b++;benar++;}});
+  const skor=Math.round(benar/LT.length*100);
+  $('#l-sum').hidden=false;
+  $('#l-sum').innerHTML=`<h3>Rekap Latihan</h3><div class="stat"><div><b>$${benar}/${LT.length}$</b>Benar</div><div><b>$${skor}$</b>Skor</div></div><table class="tb" style="margin-top:12px"><tr><th>Topik</th><th>Benar</th><th>Total</th></tr>${Object.entries(per).map(([k,v])=>`<tr><td>${k}</td><td>$${v.b}$</td><td>$${v.t}$</td></tr>`).join('')}</table>`;
+  mj($('#l-sum'));
+  try{await gs('simpanLatihan',{nama:$('#l-nama').value||'-',kelas:$('#l-kelas').value||'-',sub:$('#l-sub').value,topik:($('#l-top').value==='*'?'Semua':$('#l-top').value),benar:benar,total:LT.length,skor:skor,perTopik:per});toast('Hasil tersimpan ke Spreadsheet');}catch(e){err(e);}
+  $('#l-sum').scrollIntoView({behavior:'smooth'});
+}
+
+/* ================= TRYOUT ================= */
+const ORD=['PU','PK','PM'];let TO,tsub=0,tq=0,tans={},tmr,trem=0,tstart=0;
+async function toStart(){
+  if(!$('#t-kelas').value||!$('#t-nama').value)return toast('Pilih kelas dan nama terlebih dahulu');
+  const tsb=$('#t-sub').value,ttp=$('#t-top').value;
+  if(!tsb)return toast('Pilih subtes terlebih dahulu');if(!ttp)return toast('Pilih topik terlebih dahulu');
+  try{TO=await gs('getTryoutPaket',tsb==='*'?'':tsb,ttp==='*'?'':ttp);}catch(e){return err(e);}
+  if(ORD.every(x=>!TO.paket[x].length))return toast('Tidak ada soal untuk pilihan ini');
+  tsub=0;tans={};tstart=Date.now();$('#t-setup').hidden=true;$('#t-run').hidden=false;$('#t-result').hidden=true;toSub();
+}
+function toSub(){
+  while(tsub<3&&!TO.paket[ORD[tsub]].length)tsub++;
+  if(tsub>=3)return toSubmit();
+  tq=0;trem=TO.dur[ORD[tsub]]*60;clearInterval(tmr);
+  tmr=setInterval(()=>{trem--;tick();if(trem<=0)toFinishSub(true);},1000);toRender();
+}
+function tick(){$('#t-timer').textContent=String(Math.floor(trem/60)).padStart(2,'0')+':'+String(trem%60).padStart(2,'0');}
+function toSave(){const q=TO.paket[ORD[tsub]][tq];if(!q)return;const a=getAns(q,'t');if(a)tans[q.ID]=a;else delete tans[q.ID];}
+function toRender(){
+  const s=ORD[tsub],qs=TO.paket[s],q=qs[tq];
+  $('#t-title').textContent=`${s} – ${SUBNAMA[s]} · Soal ${tq+1}/${qs.length}`;
+  $('#t-nav').innerHTML=qs.map((x,i)=>`<button class="${i==tq?'cur ':''}${tans[x.ID]?'done':''}" onclick="toGo(${i})">${i+1}</button>`).join('');
+  renderQ(q,$('#t-q'),'t');setAns(q,'t',tans[q.ID]);
+  $('#t-prev').disabled=tq==0;$('#t-next').textContent=tq==qs.length-1?'Selesai subtes ▸':'Berikut ▸';tick();
+}
+function toGo(i){const n=TO.paket[ORD[tsub]].length;if(i<0||i>=n)return;toSave();tq=i;toRender();}
+function toNext(){if(tq==TO.paket[ORD[tsub]].length-1)toFinishSub(false);else toGo(tq+1);}
+function toFinishSub(auto){
+  if(!auto&&!confirm('Akhiri subtes ini? Anda tidak dapat kembali ke subtes ini.'))return;
+  toSave();clearInterval(tmr);if(auto)toast('Waktu habis – lanjut ke subtes berikutnya');tsub++;toSub();
+}
+async function toSubmit(){
+  clearInterval(tmr);$('#t-run').hidden=true;
+  const ids=[].concat(...ORD.map(s=>TO.paket[s].map(q=>q.ID)));
+  $('#t-result').hidden=false;$('#t-result').innerHTML='<div class="card">Menghitung skor IRT…</div>';
+  try{
+    const r=await gs('submitTryout',{nama:$('#t-nama').value,kelas:$('#t-kelas').value,durasi:Math.round((Date.now()-tstart)/1000),jawaban:tans,ids:ids});
+    toResult(r);
+  }catch(e){err(e);$('#t-result').innerHTML='<div class="card">Gagal menyimpan. Coba lagi.</div>';}
+}
+function toResult(r){
+  const rows=ORD.map(s=>{
+    const x=r.res[s];
+    return `<tr><td>${s} – ${SUBNAMA[s]}</td><td>$${x.benar}/${x.total}$</td><td>$${x.theta}$</td><td>$\\pm ${x.se}$</td><td><b>${x.skor!=null?`$${x.skor}$`:'-'}</b></td></tr>`;
+  }).join('');
+  const det=r.detail.map(d=>{
+    const kDisp=d.Tipe==='TB'?d.Kunci.split(',').map((x,idx)=>`Pernyataan ${idx+1}: $\\text{${x.trim()==='B'?'Benar':'Salah'}}$`).join(' · '):`$\\text{${String(d.Kunci).trim()}}$`;
+    const jDisp=d.Jawaban?`$\\text{${String(d.Jawaban).trim()}}$`:'<i>(kosong)</i>';
+    return `<div class="card"><small>${d.ID} · ${d.Topik} · $b = ${d.b}$, $a = ${d.a}$</small><div>${d.Soal}</div>${vizAll(d.Visual)}<div class="fb ${d.Frac==1?'ok':d.Frac>0?'part':'no'}">Jawaban Anda: <b>${jDisp}</b> · Kunci: <b>${kDisp}</b><div>${d.Pembahasan||''}</div></div></div>`;
+  }).join('');
+  $('#t-result').innerHTML=`<div class="card"><h2>Hasil Tryout</h2><div class="stat"><div><b>${r.rata!=null?`$${r.rata}$`:'-'}</b>Skor Rata-rata</div></div><div class="scroll"><table class="tb" style="margin-top:12px"><tr><th>Subtes</th><th>Benar</th><th>$\\theta$ (theta)</th><th>$SE$</th><th>Skor ($200$–$1000$)</th></tr>${rows}</table></div><p><small>$\\theta$ diestimasi dengan model 2PL (EAP, prior $\\mathcal{N}(0,1)$); $\\text{Skor} = 600 + 130\\theta$. Parameter butir $b$ dikalibrasi dari data peserta bila $n \\ge 30$ respons, selain itu dari tingkat kesulitan soal.</small></p><button class="btn" onclick="$('#t-setup').hidden=false;$('#t-result').hidden=true">Tryout Baru</button></div><h3>Analisis per Soal</h3>${det}`;
+  mj($('#t-result'));
+}
+
+/* ================= ABSENSI ================= */
+let SIS=[];
+const tglHariIni=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
+function tglTampil(){$('#a-tgl').value=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function abMateriFill(){
+  const el=$('#a-materi'),cur=el.value;
+  el.innerHTML='<option value="">— pilih subtes / materi —</option>'+Object.keys(TOPIK).map(k=>`<optgroup label="${k} – ${SUBNAMA[k]}">${TOPIK[k].map(t=>`<option>${k} - ${t}</option>`).join('')}</optgroup>`).join('')+'<option value="__lain">Lainnya (tulis sendiri)…</option>';
+  if([...el.options].some(o=>o.value===cur))el.value=cur;
+}
+async function loadTopik(){
+  try{
+    const t=await gs('getTopikList');let n=0;
+    Object.keys(SUBNAMA).forEach(k=>{if(t&&t[k]&&t[k].length){TOPIK[k]=t[k];n++;}});
+    if(!n)return;
+    [['#m-sub','#m-top',false,loadMateri],['#s-sub','#s-top',true,null],['#l-sub','#l-top',true,null]].forEach(([a,b,all,cb])=>{
+      const sv=$(a).value,tv=$(b).value;ddSubTop(a,b,all,cb);
+      if(sv){$(a).value=sv;$(a).dispatchEvent(new Event('change'));if(tv&&[...$(b).options].some(o=>o.value===tv))$(b).value=tv;cb&&cb();}
+    });
+    const ts=$('#t-sub').value,tt=$('#t-top').value;tryoutDropdown();
+    if(ts){$('#t-sub').value=ts;$('#t-sub').dispatchEvent(new Event('change'));if(tt&&[...$('#t-top').options].some(o=>o.value===tt))$('#t-top').value=tt;}
+    buildDoors();abMateriFill();
+    $$('.door').forEach(d=>d.classList.toggle('on',d.dataset.s===$('#m-sub').value));
+  }catch(e){}
+}
+async function abInit(){
+  tglTampil();
+  abMateriFill();
+  $('#a-materi').onchange=()=>{const l=$('#a-materi').value==='__lain';$('#a-materi2').hidden=!l;if(l)$('#a-materi2').focus();};
+  initDropdown();
+}
+const SISC={};
+async function fillNama(kSel,nSel){
+  const k=$(kSel).value,N=$(nSel),ph='<option value="">— pilih nama —</option>';
+  if(!k){N.innerHTML=ph;return;}
+  try{SISC[k]=SISC[k]||await gs('getSiswa',k);}catch(e){return err(e);}
+  N.innerHTML=ph+SISC[k].map(x=>`<option>${x.nama}</option>`).join('');
+}
+async function initDropdown(){
+  try{
+    const k=await gs('getKelasList'),o='<option value="">— pilih kelas —</option>'+k.map(x=>`<option>${x}</option>`).join('');
+    ['#l-kelas','#t-kelas','#a-kelas'].forEach(i=>{const cur=$(i).value;$(i).innerHTML=o;$(i).value=cur;});
+    if(!k.length)toast('Sheet Data_Siswa masih kosong');
+  }catch(e){err(e);}
+  [['#l-kelas','#l-nama'],['#t-kelas','#t-nama']].forEach(([a,b])=>{$(a).onchange=()=>fillNama(a,b);fillNama(a,b);});
+  try{
+    const g=await gs('getGuruList');
+    if(g.length)$('#a-guru').innerHTML='<option value="">— pilih guru —</option>'+g.map(x=>`<option>${x}</option>`).join('');
+    else $('#a-guru').outerHTML='<input id="a-guru" placeholder="Nama guru (sheet Data_Guru kosong)">';
+  }catch(e){$('#a-guru').outerHTML='<input id="a-guru" placeholder="Nama guru">';}
+}
+async function abLoad(){
+  const k=$('#a-kelas').value;$('#a-box').hidden=!k;if(!k)return;
+  try{SIS=await gs('getSiswa',k);}catch(e){return err(e);}
+  $('#a-tbl').innerHTML='<tr><th>No</th><th>Nama</th><th>Status</th><th>Catatan</th></tr>'+SIS.map((s,i)=>`<tr><td>${i+1}</td><td>${s.nama}<br><small>${s.nis}</small></td><td class="st">${['Hadir','Izin','Sakit','Alfa'].map(x=>`<label class="chip ${x[0].toLowerCase()}"><input type="radio" name="st${i}" value="${x}" ${x=='Hadir'?'checked':''}><span>${x}</span></label>`).join('')}</td><td><input id="ct${i}" placeholder="opsional"></td></tr>`).join('');
+  $('#a-rekap').innerHTML='';
+}
+function abAll(){SIS.forEach((_,i)=>document.querySelector(`input[name="st${i}"][value="Hadir"]`).checked=true);}
+async function abSave(){
+  const p={tanggal:tglHariIni(),kelas:$('#a-kelas').value,materi:($('#a-materi').value==='__lain'?$('#a-materi2').value:$('#a-materi').value).trim(),guru:$('#a-guru').value.trim()};
+  if(!p.tanggal||!p.kelas||!p.materi||!p.guru)return toast('Lengkapi tanggal, kelas, materi, dan guru');
+  p.rows=SIS.map((s,i)=>({nis:s.nis,nama:s.nama,status:document.querySelector(`input[name="st${i}"]:checked`).value,catatan:$('#ct'+i).value}));
+  try{const r=await gs('simpanAbsensi',p);
+    $('#a-rekap').innerHTML=`<div class="stat" style="margin-top:12px">${Object.entries(r).map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join('')}</div>`;toast('Absensi tersimpan');}catch(e){err(e);}
+}
+
+/* ================= Papan tulis digital ================= */
+class WB{
+  constructor(cv,o={}){
+    this.cv=cv;this.ctx=cv.getContext('2d');this.o=o;this.strokes=[];this.redoS=[];this.cur=null;
+    this.tool='pen';this.color='#1f2937';this.size=4;this.bg=o.bg||'white';this.enabled=o.enabled!==false;
+    this.layer=document.createElement('canvas');this.tmp=document.createElement('canvas');
+    cv.style.touchAction='none';
+    ['down','move','up'].forEach(n=>cv.addEventListener('pointer'+n,e=>this[n](e)));
+    cv.addEventListener('pointercancel',e=>this.up(e));
+    this.resize();
+  }
+  resize(){
+    const r=this.cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+    if(this.cv.width!==w||this.cv.height!==h){this.cv.width=this.layer.width=this.tmp.width=w;this.cv.height=this.layer.height=this.tmp.height=h;this.rebuild();}
+  }
+  pt(e){const r=this.cv.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};}
+  down(e){
+    if(!this.enabled)return;e.preventDefault();
+    try{this.cv.setPointerCapture(e.pointerId);}catch(x){}
+    const p=this.pt(e),t=this.tool;
+    if(t==='text'){this.askText(p);return;}
+    this.cur={t:t,c:this.color,w:this.size,pts:[p],x1:p.x,y1:p.y,x2:p.x,y2:p.y};this.render();
+  }
+  move(e){
+    if(!this.cur)return;const p=this.pt(e),s=this.cur;
+    if(s.t==='pen'||s.t==='hl'||s.t==='erase')s.pts.push(p);else{s.x2=p.x;s.y2=p.y;}
+    this.render();
+  }
+  up(){if(!this.cur)return;this.commit(this.cur);this.cur=null;}
+  commit(s){this.strokes.push(s);this.redoS=[];this.drawStroke(this.layer.getContext('2d'),s);this.render();this.o.onchange&&this.o.onchange();}
+  askText(p){
+    const host=this.cv.parentElement,r=this.cv.getBoundingClientRect(),hr=host.getBoundingClientRect(),f=this.size*3+18;
+    const inp=document.createElement('input');inp.className='wb-text';inp.placeholder='Ketik lalu Enter';
+    inp.style.cssText=`left:${r.left-hr.left+p.x*r.width}px;top:${r.top-hr.top+p.y*r.height}px;color:${this.color};font-size:${f*r.width/1000}px`;
+    host.appendChild(inp);inp.focus();let done=false;
+    const end=ok=>{if(done)return;done=true;const v=inp.value.trim();inp.remove();if(ok&&v)this.commit({t:'text',x:p.x,y:p.y,txt:v,c:this.color,f:f});};
+    inp.onkeydown=e=>{if(e.key==='Enter')end(true);if(e.key==='Escape')end(false);};inp.onblur=()=>end(true);
+  }
+  drawBg(ctx){
+    const W=ctx.canvas.width,H=ctx.canvas.height,k=W/1000,b=this.bg;if(b==='none')return;
+    ctx.save();ctx.fillStyle=b==='board'?'#24381f':'#ffffff';ctx.fillRect(0,0,W,H);
+    ctx.lineWidth=Math.max(1,k);ctx.strokeStyle=b==='board'?'#ffffff12':'#d9e2bd';
+    if(b==='grid'){for(let x=0;x<W;x+=40*k){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=40*k){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}}
+    if(b==='lines'){ctx.strokeStyle='#c9d6a3';for(let y=60*k;y<H;y+=48*k){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}ctx.strokeStyle='#e8a0a0';ctx.beginPath();ctx.moveTo(90*k,0);ctx.lineTo(90*k,H);ctx.stroke();}
+    ctx.restore();
+  }
+  drawStroke(ctx,s){
+    const W=ctx.canvas.width,H=ctx.canvas.height,k=W/1000;
+    if(s.t==='clear'){ctx.clearRect(0,0,W,H);return;}
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineWidth=s.w*k;
+    if(s.t==='erase'){ctx.globalCompositeOperation='destination-out';ctx.strokeStyle='#000';ctx.lineWidth=s.w*k*4;}
+    if(s.t==='hl'){ctx.globalAlpha=.38;ctx.lineWidth=s.w*k*3.5;}
+    if(s.t==='pen'||s.t==='hl'||s.t==='erase'){
+      const P=s.pts.map(p=>[p.x*W,p.y*H]);ctx.beginPath();
+      if(P.length===1){ctx.arc(P[0][0],P[0][1],ctx.lineWidth/2,0,6.2832);ctx.fill();}
+      else{ctx.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length-1;i++){ctx.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);}const L=P[P.length-1];ctx.lineTo(L[0],L[1]);ctx.stroke();}
+    }else if(s.t==='line'){ctx.beginPath();ctx.moveTo(s.x1*W,s.y1*H);ctx.lineTo(s.x2*W,s.y2*H);ctx.stroke();}
+    else if(s.t==='rect'){ctx.strokeRect(Math.min(s.x1,s.x2)*W,Math.min(s.y1,s.y2)*H,Math.abs(s.x2-s.x1)*W,Math.abs(s.y2-s.y1)*H);}
+    else if(s.t==='ellipse'){ctx.beginPath();ctx.ellipse((s.x1+s.x2)/2*W,(s.y1+s.y2)/2*H,Math.abs(s.x2-s.x1)/2*W,Math.abs(s.y2-s.y1)/2*H,0,0,6.2832);ctx.stroke();}
+    else if(s.t==='text'){ctx.font=`700 ${s.f*k}px ${getComputedStyle(document.body).fontFamily}`;ctx.textBaseline='top';ctx.fillText(s.txt,s.x*W,s.y*H);}
+    ctx.restore();
+  }
+  rebuild(){const l=this.layer.getContext('2d');l.clearRect(0,0,this.layer.width,this.layer.height);this.strokes.forEach(s=>this.drawStroke(l,s));this.render();}
+  render(){
+    const c=this.ctx,cv=this.cv;c.clearRect(0,0,cv.width,cv.height);this.drawBg(c);
+    if(this.cur&&this.cur.t==='erase'){const t=this.tmp.getContext('2d');t.clearRect(0,0,cv.width,cv.height);t.drawImage(this.layer,0,0);this.drawStroke(t,this.cur);c.drawImage(this.tmp,0,0);}
+    else{c.drawImage(this.layer,0,0);if(this.cur)this.drawStroke(c,this.cur);}
+  }
+  undo(){if(!this.strokes.length)return;this.redoS.push(this.strokes.pop());this.rebuild();this.o.onchange&&this.o.onchange();}
+  redo(){if(!this.redoS.length)return;this.strokes.push(this.redoS.pop());this.rebuild();this.o.onchange&&this.o.onchange();}
+  clear(){if(this.strokes.length&&this.strokes[this.strokes.length-1].t!=='clear')this.commit({t:'clear'});}
+  load(a){this.strokes=a.slice();this.redoS=[];this.rebuild();}
+  png(){const t=document.createElement('canvas');t.width=this.cv.width;t.height=this.cv.height;const x=t.getContext('2d');if(this.bg==='none'){x.fillStyle='#fff';x.fillRect(0,0,t.width,t.height);}this.drawBg(x);x.drawImage(this.layer,0,0);return t.toDataURL('image/png');}
+}
+let WBM,SLWB,INK={},inkIdx=null;
+function fitMain(){
+  const st=$('#wb-stage'),cv=$('#wb-cv'),full=document.fullscreenElement===$('#wb'),aw=st.clientWidth;if(!aw)return;
+  let w=aw,h=full?st.clientHeight:aw/(aw<640?1:16/9);cv.style.width=w+'px';cv.style.height=h+'px';WBM.resize();
+}
+function initBoards(){
+  WBM=new WB($('#wb-cv'),{bg:'white'});
+  const tool=t=>{WBM.tool=t;$$('#wb-tools button').forEach(x=>x.classList.toggle('on',x.dataset.tool===t));$('#wb-cv').style.cursor=t==='text'?'text':'crosshair';};
+  const mark=()=>$$('#wb .sw').forEach(x=>x.classList.toggle('on',x.dataset.c.toLowerCase()===WBM.color.toLowerCase()));
+  $$('#wb-tools button').forEach(b=>b.onclick=()=>tool(b.dataset.tool));
+  $$('#wb .sw').forEach(b=>b.onclick=()=>{WBM.color=b.dataset.c;$('#wb-col').value=b.dataset.c;if(WBM.tool==='erase')tool('pen');mark();});
+  $('#wb-col').oninput=e=>{WBM.color=e.target.value;if(WBM.tool==='erase')tool('pen');mark();};
+  $('#wb-size').oninput=e=>{WBM.size=+e.target.value;};
+  $('#wb-bg').onchange=e=>{WBM.bg=e.target.value;const dark=WBM.color.toLowerCase()==='#1f2937';
+    if(WBM.bg==='board'&&dark)WBM.color='#ffffff';else if(WBM.bg!=='board'&&WBM.color.toLowerCase()==='#ffffff')WBM.color='#1f2937';mark();WBM.render();};
+  $('#wb-undo').onclick=()=>WBM.undo();$('#wb-redo').onclick=()=>WBM.redo();$('#wb-clear').onclick=()=>{WBM.clear();toast('Papan dibersihkan. Tekan ↶ untuk mengembalikan.');};
+  $('#wb-save').onclick=()=>{const a=document.createElement('a');a.href=WBM.png();a.download='papan-tulis-'+tglHariIni()+'.png';document.body.appendChild(a);a.click();a.remove();toast('Gambar disimpan. Jika tidak terunduh, tekan lama/klik kanan pada papan lalu pilih Simpan gambar.');};
+  $('#wb-fs').onclick=()=>{const w=$('#wb');document.fullscreenElement?document.exitFullscreen():w.requestFullscreen();};
+  document.addEventListener('fullscreenchange',()=>{fitMain();if(SLWB)fitInk();});
+  if(window.ResizeObserver)new ResizeObserver(fitMain).observe($('#wb-stage'));else window.addEventListener('resize',fitMain);
+  document.addEventListener('keydown',e=>{if($('#v-papan').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();WBM.undo();}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();WBM.redo();}});
+  fitMain();
+  SLWB=new WB($('#sl-cv'),{bg:'none',enabled:false});SLWB.color='#e11d48';SLWB.size=4;
+  $$('#sl-ink [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==='undo')SLWB.undo();else if(k==='clear')SLWB.clear();else if(k==='close')slideInk(false);
+    else{SLWB.tool=k;SLWB.size=k==='hl'?5:4;$$('#sl-ink [data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k===k));}});
+  $$('#sl-ink i').forEach(b=>b.onclick=()=>{SLWB.color=b.dataset.c;if(SLWB.tool==='erase'){SLWB.tool='pen';$$('#sl-ink [data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k==='pen'));}});
+  if(window.ResizeObserver)new ResizeObserver(fitInk).observe($('#stage'));
+}
+function fitInk(){const c=$('#sl-cv'),ctl=$('.sl-ctl');c.style.bottom=(ctl?ctl.offsetHeight:0)+'px';SLWB&&SLWB.resize();}
+function slideInk(on){
+  on=on===undefined?!SLWB.enabled:on;SLWB.enabled=on;
+  $('#sl-cv').classList.toggle('on',on);$('#sl-ink').hidden=!on;$('#sl-pen').classList.toggle('act',on);fitInk();
+}
+
+/* ================= Zoom gambar soal ================= */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.classList&&t.classList.contains('qimg')){const d=document.createElement('div');d.id='lb';d.innerHTML='<img src="'+t.src+'">';d.onclick=()=>d.remove();(document.fullscreenElement||document.body).appendChild(d);}
+});
+
+/* ================= Init ================= */
+$('#s-src').onchange=()=>{
+  const v=$('#s-src').value,mod=v==='modul';$('#s-lv-wrap').hidden=v!=='gen';$('#s-note').hidden=!mod;
+  $('#s-top').disabled=mod;$('#s-top').closest('.fld').classList.toggle('off',mod);
+};
+ddSubTop('#m-sub','#m-top',false,loadMateri);ddSubTop('#s-sub','#s-top',true);ddSubTop('#l-sub','#l-top',true);tryoutDropdown();buildDoors();
+abInit();initBoards();loadTopik();
+mj(document.body);
+</script>
+</body>
+</html>
